@@ -1,0 +1,115 @@
+<section class="section" id="skill">
+  <div class="container">
+
+    <header class="section-head" reveal>
+      <div class="eyebrow"><span class="num">01</span> Skills &amp; expertise</div>
+      <h2 class="section-title">What I bring <span class="gradient-text">to the table</span></h2>
+      <p class="section-intro">
+        From the database to the app on your phone &mdash; the stack I use to ship
+        complete, responsive full-stack products, built AI-first with Claude.
+      </p>
+    </header>
+
+    <div class="bento">
+
+      <article class="card about" spotlight reveal>
+        <img class="about-photo" src="assets/images/skill/profile.webp" alt="Gokulakannan A" loading="lazy" draggable="false" />
+        <div class="about-shade"></div>
+
+        <div class="about-badge">
+          <span class="big">{{ years }}</span>
+          <span>years<br />experience</span>
+        </div>
+
+        <div class="about-meta">
+          <h3>Gokulakannan A</h3>
+          <p>Software Engineer &middot; B.E. ECE</p>
+          <div class="chips">
+            <span class="chip">Angular</span>
+            <span class="chip">Claude AI</span>
+            <span class="chip">Native</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="card ai" spotlight reveal [revealDelay]="80">
+        <div class="ai-head">
+          <span class="ai-icon">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 2l1.6 5.2L19 9l-5.4 1.8L12 16l-1.6-5.2L5 9l5.4-1.8L12 2z" />
+              <path d="M19 14l.8 2.4L22 17l-2.2.6L19 20l-.8-2.4L16 17l2.2-.6L19 14z" opacity="0.7" />
+            </svg>
+          </span>
+          <span class="ai-label">How I build everything now</span>
+        </div>
+
+        <h3 class="ai-title">AI-First <span class="gradient-text">Development</span></h3>
+
+        <p class="ai-text">
+          Claude Code is my everyday development partner. I bring the product
+          thinking, the plan and the review &mdash; together we ship the whole app.
+        </p>
+
+        <ol class="flow" aria-label="What I deliver with AI">
+          @for (step of aiFlow; track step; let i = $index) {
+            <li [style.--i]="i">{{ step }}</li>
+          }
+        </ol>
+
+        <div class="chips">
+          @for (tag of aiTags; track tag) {
+            <span class="chip">{{ tag }}</span>
+          }
+        </div>
+      </article>
+
+      @for (c of categories; track c.title; let i = $index) {
+        <article class="card skill" [attr.data-accent]="c.accent" spotlight reveal [revealDelay]="i * 80">
+          <span class="skill-icon">
+            @switch (c.icon) {
+              @case ('frontend') {
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="16 18 22 12 16 6" /><polyline points="8 6 2 12 8 18" /><line x1="14" y1="4" x2="10" y2="20" />
+                </svg>
+              }
+              @case ('server') {
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="3" y="3" width="18" height="7" rx="2" /><rect x="3" y="14" width="18" height="7" rx="2" /><path d="M7 6.5h.01M7 17.5h.01M11 6.5h6M11 17.5h6" />
+                </svg>
+              }
+              @case ('mobile') {
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="2" y="4" width="13" height="10" rx="1.5" /><path d="M5 18h7M8.5 14v4" /><rect x="17" y="8" width="5" height="12" rx="1.2" />
+                </svg>
+              }
+              @case ('architecture') {
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polygon points="12 2 22 8 12 14 2 8 12 2" /><polyline points="2 16 12 22 22 16" /><polyline points="2 12 12 18 22 12" />
+                </svg>
+              }
+            }
+          </span>
+          <h3 class="skill-title">{{ c.title }}</h3>
+          <p class="skill-sub">{{ c.subtitle }}</p>
+          <div class="chips">
+            @for (tag of c.tags; track tag) {
+              <span class="chip">{{ tag }}</span>
+            }
+          </div>
+        </article>
+      }
+
+      <article class="card quote" spotlight reveal [revealDelay]="160">
+        <svg class="q-mark" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M9 6c-3 0-5 2-5 5v7h6v-7H6c0-2 1-3 3-3V6zm9 0c-3 0-5 2-5 5v7h6v-7h-4c0-2 1-3 3-3V6z" />
+        </svg>
+        <p class="q-text">
+          I don't just write code &mdash; I craft experiences that feel
+          <span class="gradient-text">alive, fast and effortless.</span>
+        </p>
+        <p class="q-by">&mdash; Gokulakannan A</p>
+      </article>
+
+    </div>
+  </div>
+</section>

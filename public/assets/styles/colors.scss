@@ -1,0 +1,92 @@
+// Portfolio 2.0 theme tokens. Light is the default; dark is set with data-theme="dark".
+// Accent family: blue, with cyan and indigo as supporting tones.
+
+:root,
+[data-theme='light'] {
+  color-scheme: light;
+
+  --bg: #f5f8ff;
+  --bg-2: #eaf0fb;
+  --bg-elevated: #ffffff;
+
+  --surface: rgba(255, 255, 255, 0.72);
+  --surface-2: rgba(255, 255, 255, 0.94);
+  --surface-strong: rgba(255, 255, 255, 0.92);
+
+  --line: rgba(15, 30, 70, 0.08);
+  --line-strong: rgba(15, 30, 70, 0.16);
+
+  --text-1: #0a1226;
+  --text-2: #45506b;
+  --text-3: #76809a;
+
+  --blue: #2563eb;
+  --blue-soft: #3b82f6;
+  --cyan: #0891b2;
+  --indigo: #4f46e5;
+  --pink: #db2777;
+  --lime: #16a34a;
+  --amber: #d97706;
+
+  --grad: linear-gradient(120deg, #3b82f6 0%, #2563eb 35%, #0891b2 80%, #0e7490 100%);
+  --grad-warm: linear-gradient(120deg, #4f46e5 0%, #2563eb 50%, #0891b2 100%);
+
+  --glow-blue: rgba(37, 99, 235, 0.35);
+  --glow-cyan: rgba(8, 145, 178, 0.3);
+  --aurora-opacity: 0.4;
+  --grid-line: rgba(15, 30, 70, 0.05);
+
+  --shadow-card: 0 1px 0 rgba(255, 255, 255, 0.9) inset, 0 24px 50px -28px rgba(20, 50, 120, 0.25);
+  --shadow-pop: 0 30px 70px -24px rgba(37, 99, 235, 0.35);
+
+  --on-accent: #ffffff;
+  --terminal-bg: rgba(10, 16, 34, 0.94);
+
+  // aliases kept for older component styles
+  --accent: var(--blue);
+  --accent-soft: var(--cyan);
+}
+
+[data-theme='dark'] {
+  color-scheme: dark;
+
+  --bg: #04070f;
+  --bg-2: #0a1020;
+  --bg-elevated: #0e1528;
+
+  --surface: rgba(255, 255, 255, 0.035);
+  --surface-2: rgba(255, 255, 255, 0.06);
+  --surface-strong: rgba(14, 21, 40, 0.8);
+
+  --line: rgba(255, 255, 255, 0.08);
+  --line-strong: rgba(255, 255, 255, 0.16);
+
+  --text-1: #f3f6fd;
+  --text-2: #a5b0c8;
+  --text-3: #6b7690;
+
+  --blue: #3b82f6;
+  --blue-soft: #60a5fa;
+  --cyan: #22d3ee;
+  --indigo: #6366f1;
+  --pink: #f472b6;
+  --lime: #a3e635;
+  --amber: #fbbf24;
+
+  --grad: linear-gradient(120deg, #60a5fa 0%, #3b82f6 35%, #06b6d4 75%, #22d3ee 100%);
+  --grad-warm: linear-gradient(120deg, #6366f1 0%, #3b82f6 50%, #22d3ee 100%);
+
+  --glow-blue: rgba(59, 130, 246, 0.55);
+  --glow-cyan: rgba(34, 211, 238, 0.4);
+  --aurora-opacity: 0.5;
+  --grid-line: rgba(255, 255, 255, 0.045);
+
+  --shadow-card: 0 1px 0 rgba(255, 255, 255, 0.05) inset, 0 30px 60px -30px rgba(0, 0, 0, 0.8);
+  --shadow-pop: 0 30px 80px -20px rgba(59, 130, 246, 0.45);
+
+  --on-accent: #ffffff;
+  --terminal-bg: rgba(8, 12, 26, 0.9);
+
+  --accent: var(--blue);
+  --accent-soft: var(--cyan);
+}

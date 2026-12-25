@@ -1,0 +1,112 @@
+<section class="section contact" id="contact">
+  <div class="container">
+
+    <header class="section-head center" reveal>
+      <div class="eyebrow"><span class="num">05</span> Get in touch</div>
+      <h2 class="big-title">
+        Let's build something
+        <span class="gradient-text">extraordinary.</span>
+      </h2>
+      <p class="section-intro">
+        Open to new roles, freelance projects, or a friendly chat about full-stack
+        products, native apps, or building with AI. My inbox is always open.
+      </p>
+    </header>
+
+    <div class="card cta-card" spotlight reveal>
+      <div class="cta-glow" aria-hidden="true"></div>
+
+      <div class="cta-left">
+        <span class="status"><span class="dot"></span> Available for new opportunities</span>
+
+        <h3>Have an idea? <span class="gradient-text">Let's bring it to life.</span></h3>
+
+        <p>
+          Whether you need a full-stack web app, a native app for phone or desktop,
+          or a complete product built with AI from idea to release &mdash; I'd love
+          to help you ship it with care and craft.
+        </p>
+
+        <div class="cta-buttons">
+          <a class="btn btn-primary" [href]="resumeUrl" [download]="resumeFileName">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><path d="M7 10l5 5 5-5" /><path d="M12 15V3" /></svg>
+            Download resume
+          </a>
+          <a class="btn btn-ghost wa" [href]="whatsappUrl" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.77-.87-2.04-.97-.27-.1-.47-.15-.66.15-.2.3-.76.97-.94 1.17-.17.2-.34.22-.64.07-.3-.15-1.27-.47-2.42-1.49-.89-.8-1.5-1.78-1.67-2.08-.17-.3-.02-.46.13-.61.13-.13.3-.34.45-.51.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.66-1.6-.91-2.19-.24-.57-.48-.5-.66-.5l-.56-.01a1.07 1.07 0 0 0-.78.37c-.27.3-1.03 1.01-1.03 2.46 0 1.45 1.06 2.86 1.21 3.06.15.2 2.08 3.18 5.04 4.46.7.3 1.25.49 1.68.62.71.22 1.35.19 1.86.12.57-.09 1.77-.72 2.02-1.42.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.34zM12 2C6.48 2 2 6.48 2 12c0 1.85.5 3.59 1.38 5.08L2 22l5.07-1.33A9.95 9.95 0 0 0 12 22c5.52 0 10-4.48 10-10S17.52 2 12 2zm0 18.07c-1.6 0-3.16-.43-4.53-1.24l-.32-.19-3.36.88.9-3.27-.21-.34A8.05 8.05 0 1 1 20.07 12c0 4.45-3.62 8.07-8.07 8.07z" /></svg>
+            Chat on WhatsApp
+          </a>
+        </div>
+        <p class="resume-note">Resume: PDF &middot; ATS-friendly &middot; 2 pages</p>
+      </div>
+
+      <ul class="cta-right">
+        @for (item of contactItems; track item.label) {
+          <li>
+            <a
+              class="contact-row"
+              [href]="item.href"
+              [attr.target]="item.external ? '_blank' : null"
+              [attr.rel]="item.external ? 'noopener noreferrer' : null"
+            >
+              <span class="c-icon">
+                @switch (item.icon) {
+                  @case ('phone') {
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" /></svg>
+                  }
+                  @case ('mail') {
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" /><path d="m3 7 9 6 9-6" /></svg>
+                  }
+                  @case ('pin') {
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s7-7.5 7-13a7 7 0 0 0-14 0c0 5.5 7 13 7 13z" /><circle cx="12" cy="9" r="2.6" /></svg>
+                  }
+                }
+              </span>
+              <span class="c-text">
+                <span class="c-label">{{ item.label }}</span>
+                <span class="c-value">{{ item.value }}</span>
+              </span>
+              <svg class="c-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7" /><path d="M8 7h9v9" /></svg>
+            </a>
+          </li>
+        }
+      </ul>
+    </div>
+
+    <div class="socials">
+      @for (s of socials; track s.name; let i = $index) {
+        <a class="card social" [href]="s.url" target="_blank" rel="noopener noreferrer" [attr.data-platform]="s.icon" spotlight reveal [revealDelay]="i * 70">
+          <span class="s-icon">
+            @switch (s.icon) {
+              @case ('linkedin') {
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.95v5.66H9.36V9h3.41v1.56h.05a3.74 3.74 0 0 1 3.36-1.85c3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.72V1.72C24 .77 23.2 0 22.22 0z" /></svg>
+              }
+              @case ('github') {
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55 0-.27-.01-.99-.02-1.94-3.2.7-3.87-1.54-3.87-1.54-.52-1.33-1.27-1.69-1.27-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.02 1.76 2.69 1.25 3.34.96.1-.74.4-1.25.72-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .96-.31 3.15 1.18a10.97 10.97 0 0 1 5.74 0c2.19-1.49 3.15-1.18 3.15-1.18.62 1.58.23 2.75.11 3.04.74.8 1.18 1.82 1.18 3.08 0 4.42-2.69 5.4-5.25 5.68.41.36.78 1.06.78 2.13 0 1.54-.01 2.78-.01 3.16 0 .31.21.67.8.55C20.21 21.39 23.5 17.08 23.5 12c0-6.35-5.15-11.5-11.5-11.5z" /></svg>
+              }
+              @case ('naukri') {
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="3" width="20" height="18" rx="4" fill="currentColor" /><path d="M7 16V8h1.6l4.4 5.5V8h1.6v8h-1.6l-4.4-5.5V16H7z" fill="var(--bg)" /></svg>
+              }
+              @case ('indeed') {
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="4" r="2.4" /><path d="M9 7.5h6V21a3 3 0 0 1-3 3 3 3 0 0 1-3-3V7.5z" /></svg>
+              }
+            }
+          </span>
+          <span class="s-text">
+            <span class="s-name">{{ s.name }}</span>
+            <span class="s-handle">{{ s.handle }}</span>
+          </span>
+          <svg class="s-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7" /><path d="M8 7h9v9" /></svg>
+        </a>
+      }
+    </div>
+
+  </div>
+
+  <footer class="footer">
+    <div class="wordmark" aria-hidden="true">GOKULAKANNAN</div>
+    <div class="container foot-row">
+      <p>Portfolio 2.0 &middot; Built by Gokulakannan A &middot; {{ year }}</p>
+    </div>
+  </footer>
+</section>

@@ -1,0 +1,123 @@
+<div
+  #guide
+  class="guide"
+  [class.shown]="mode() !== 'hidden'"
+  [class.away]="open()"
+  [class.held]="mode() === 'drag'"
+>
+  @if (bubble(); as line) {
+    <button type="button" class="bubble" [class.right]="bubbleRight()" (click)="openChat()">
+      {{ line }}
+    </button>
+  }
+
+  <div
+    class="stage"
+    role="button"
+    tabindex="0"
+    aria-label="Mini Kannan. Tap his head, tummy or shoes to see him react, or drag him around."
+    (pointerdown)="onPress($event)"
+    (pointerup)="onRelease($event)"
+    (pointercancel)="onCancel()"
+    (keydown.enter)="onKeyTickle($event)"
+    (keydown.space)="onKeyTickle($event)"
+  >
+    <canvas #canvas class="canvas" [class.on]="ready()" aria-hidden="true"></canvas>
+    @if (failed()) {
+      <img class="fallback" src="assets/images/brand/poses/wave.webp" alt="" draggable="false" width="306" height="520" />
+    }
+  </div>
+
+  <button
+    type="button"
+    class="chat-btn"
+    aria-label="Chat with mini Kannan"
+    [attr.aria-expanded]="open()"
+    aria-controls="mini-chat"
+    (click)="toggle()"
+  >
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v8a2.5 2.5 0 0 1-2.5 2.5H10l-4.5 4v-4h0A2.5 2.5 0 0 1 4 13.5z" />
+      <path d="M8.5 9.5h.01M12 9.5h.01M15.5 9.5h.01" />
+    </svg>
+  </button>
+</div>
+
+<section
+  id="mini-chat"
+  class="chat"
+  [class.open]="open()"
+  role="dialog"
+  aria-label="Chat with mini Kannan"
+  [attr.aria-hidden]="!open()"
+  [attr.inert]="open() ? null : ''"
+>
+  <header class="chat-head">
+    <span class="avatar" aria-hidden="true">
+      <img [src]="'assets/images/brand/poses/' + (typing() ? 'think' : 'wave') + '.webp'" alt="" draggable="false" />
+    </span>
+    <span class="who">
+      <strong>Mini Kannan</strong>
+      <small><span class="dot"></span>{{ typing() ? 'Thinking…' : 'Knows my portfolio and resume' }}</small>
+    </span>
+    <button type="button" class="close" aria-label="Close chat" (click)="close()">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
+    </button>
+  </header>
+
+  <div #list class="messages" aria-live="polite">
+    @for (m of messages(); track m.id) {
+      <div class="msg" [class.me]="m.from === 'me'">
+        <p>{{ m.text }}</p>
+        @if (m.actions?.length) {
+          <div class="actions">
+            @for (a of m.actions; track a.label) {
+              @if (a.kind === 'section') {
+                <a class="action" [href]="'#' + a.target" (click)="runAction(a, $event)">{{ a.label }}</a>
+              } @else {
+                <a
+                  class="action"
+                  [href]="a.href"
+                  [attr.download]="a.download || null"
+                  [attr.target]="a.external ? '_blank' : null"
+                  [attr.rel]="a.external ? 'noopener' : null"
+                  >{{ a.label }}</a
+                >
+              }
+            }
+          </div>
+        }
+      </div>
+    }
+    @if (typing()) {
+      <div class="msg typing" aria-label="Mini Kannan is typing">
+        <span></span><span></span><span></span>
+      </div>
+    }
+  </div>
+
+  @if (followUps().length) {
+    <div class="suggestions">
+      @for (q of followUps(); track q) {
+        <button type="button" class="chip-btn" (click)="ask(q)">{{ q }}</button>
+      }
+    </div>
+  }
+
+  <form class="composer" (submit)="send($event)">
+    <input
+      #input
+      type="text"
+      name="question"
+      autocomplete="off"
+      maxlength="200"
+      placeholder="Ask about my skills, projects…"
+      aria-label="Your question"
+      [value]="draft()"
+      (input)="onDraft($event)"
+    />
+    <button type="submit" class="send" aria-label="Send question" [disabled]="!draft().trim() || typing()">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h14M13 6l6 6-6 6" /></svg>
+    </button>
+  </form>
+</section>

@@ -1,0 +1,116 @@
+<section class="hero" id="home">
+
+  <div class="container hero-grid">
+
+    <div class="hero-copy">
+
+      <div class="status">
+        <span class="status-dot"></span>
+        Available for new roles &middot; Chennai, India
+      </div>
+
+      <p class="hello">Hi, I'm <strong>Gokulakannan A</strong> &mdash; Software Engineer</p>
+
+      <h1 class="headline">
+        <span class="line">I build complete</span>
+        <span class="line rotator" aria-live="polite">
+          @for (w of words; track w; let i = $index) {
+            <span class="word gradient-text" [class.active]="i === wordIndex()" [attr.aria-hidden]="i !== wordIndex()">{{ w }}</span>
+          }
+        </span>
+        <span class="line">with <span class="ai">AI</span>.</span>
+      </h1>
+
+      <p class="lead">
+        With AI as my development partner, I take an idea to a complete,
+        responsive full-stack app on my own &mdash; database, server APIs, web UI
+        and native apps &mdash; tested and ready to ship.
+      </p>
+
+      <div class="cta">
+        <button type="button" class="btn btn-primary" (click)="scrollTo('projects')">
+          See my work
+          <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M5 12h14" /><path d="m13 5 7 7-7 7" />
+          </svg>
+        </button>
+
+        <a class="btn btn-ghost" [href]="resumeUrl" [download]="resumeFileName">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><path d="M7 10l5 5 5-5" /><path d="M12 15V3" />
+          </svg>
+          Download resume
+        </a>
+      </div>
+
+      <dl class="stats">
+        @for (s of stats; track s.label) {
+          <div class="stat">
+            <dt>{{ s.value }}</dt>
+            <dd>{{ s.label }}</dd>
+          </div>
+        }
+      </dl>
+
+    </div>
+
+    <div class="hero-visual">
+
+      <div class="portrait">
+        <div class="ring" aria-hidden="true"></div>
+        <div class="arch" aria-hidden="true"></div>
+        <img
+          class="photo"
+          src="assets/images/home/goku-profile.webp"
+          alt="Gokulakannan A"
+          draggable="false"
+          fetchpriority="high"
+        />
+
+        <span class="orbit o1">Angular</span>
+        <span class="orbit o2">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l1.6 5.2L19 9l-5.4 1.8L12 16l-1.6-5.2L5 9l5.4-1.8L12 2z" /></svg>
+          Claude Code
+        </span>
+        <span class="orbit o3">Swift &middot; Kotlin &middot; C#</span>
+      </div>
+
+      <div class="terminal" aria-label="Example of an app being built with AI">
+        <div class="term-bar">
+          <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
+          <span class="term-title">claude-code &mdash; new-app</span>
+        </div>
+        <ol class="term-body">
+          @for (line of terminal; track line.text; let i = $index) {
+            <li class="term-line" [class.shown]="i < shown()" [attr.data-kind]="line.kind">
+              @switch (line.kind) {
+                @case ('cmd') { <span class="prompt">$</span> }
+                @case ('ok') { <span class="tick">&#10003;</span> }
+                @case ('done') { <span class="arrow-r">&rarr;</span> }
+              }
+              <span class="txt">{{ line.text }}</span>
+              @if (i === shown() - 1 && line.kind !== 'done') {
+                <span class="caret"></span>
+              }
+            </li>
+          }
+        </ol>
+      </div>
+
+    </div>
+
+  </div>
+
+  <div class="marquee" aria-label="Technologies I use">
+    <div class="track">
+      @for (round of [0, 1]; track round) {
+        <ul [attr.aria-hidden]="round === 1">
+          @for (t of stack; track t) {
+            <li><span class="spark"></span>{{ t }}</li>
+          }
+        </ul>
+      }
+    </div>
+  </div>
+
+</section>

@@ -1,0 +1,188 @@
+<section class="section" id="projects">
+  <div class="container">
+
+    <header class="section-head proj-head" reveal>
+      <div>
+        <div class="eyebrow"><span class="num">04</span> Featured work</div>
+        <h2 class="section-title">Selected <span class="gradient-text">projects</span></h2>
+        <p class="section-intro">
+          A native app on four platforms, a complete eight-app clinic domain, my own
+          Android apps and the websites where it started &mdash; full-stack,
+          responsive and built AI-first.
+        </p>
+      </div>
+
+      <dl class="proj-stats">
+        <div><dt>4</dt><dd>Native platforms</dd></div>
+        <div><dt>8</dt><dd>Clinic apps</dd></div>
+        <div><dt>{{ liveProjects.length }}</dt><dd>Live websites</dd></div>
+      </dl>
+    </header>
+
+    <!-- ============ FEATURED ============ -->
+
+    <p class="group-label" reveal><span class="dot"></span> Built at Muoooum Software</p>
+
+    <div class="featured">
+
+      <article class="card feature viyu" spotlight reveal>
+        <div class="visual viyu-visual" aria-hidden="true">
+          <div class="halo"></div>
+          <img class="viyu-logo" [src]="viyu.logo" alt="" draggable="false" />
+          <div class="platforms">
+            @for (p of platforms; track p; let i = $index) {
+              <span class="platform" [style.--i]="i">{{ p }}</span>
+            }
+          </div>
+        </div>
+
+        <div class="body">
+          <div class="row">
+            <span class="badge">Native Product</span>
+            <span class="metric"><strong>4</strong> platforms</span>
+          </div>
+          <h3 class="title">{{ viyu.title }}</h3>
+          <p class="subtitle">{{ viyu.subtitle }}</p>
+          <p class="desc">{{ viyu.description }}</p>
+          <ul class="bullets">
+            @for (b of viyu.bullets; track b) { <li>{{ b }}</li> }
+          </ul>
+          <div class="chips">
+            @for (t of viyu.tech; track t) { <span class="chip">{{ t }}</span> }
+          </div>
+        </div>
+      </article>
+
+      <article class="card feature clinic" spotlight reveal [revealDelay]="100">
+        <div class="visual clinic-visual" aria-hidden="true">
+          <div class="halo"></div>
+          <div class="tiles">
+            @for (t of clinicTiles; track t) {
+              <span class="tile" [style.--i]="t">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8v8M8 12h8" /></svg>
+              </span>
+            }
+          </div>
+        </div>
+
+        <div class="body">
+          <div class="row">
+            <span class="badge">Full-Stack Domain</span>
+            <span class="metric"><strong>8</strong> applications</span>
+          </div>
+          <h3 class="title">{{ clinic.title }}</h3>
+          <p class="subtitle">{{ clinic.subtitle }}</p>
+          <p class="desc">{{ clinic.description }}</p>
+          <ul class="bullets">
+            @for (b of clinic.bullets; track b) { <li>{{ b }}</li> }
+          </ul>
+          <div class="chips">
+            @for (t of clinic.tech; track t) { <span class="chip">{{ t }}</span> }
+          </div>
+        </div>
+      </article>
+
+    </div>
+
+    <!-- ============ PERSONAL ============ -->
+
+    <p class="group-label" reveal><span class="dot"></span> Built for myself &middot; offline Android apps</p>
+
+    <div class="grid-2">
+      @for (s of personal; track s.title; let i = $index) {
+        <ng-container *ngTemplateOutlet="caseCard; context: { $implicit: s, i: i }" />
+      }
+    </div>
+
+    <!-- ============ EARLIER ============ -->
+
+    <p class="group-label" reveal><span class="dot"></span> Earlier work &amp; case studies</p>
+
+    <div class="grid-3">
+      @for (s of earlier; track s.title; let i = $index) {
+        <ng-container *ngTemplateOutlet="caseCard; context: { $implicit: s, i: i }" />
+      }
+    </div>
+
+    <!-- ============ LIVE WEBSITES ============ -->
+
+    <p class="group-label" reveal><span class="dot live"></span> Live &amp; public websites</p>
+
+    <div class="grid-3">
+      @for (p of liveProjects; track p.title; let i = $index) {
+        <a
+          class="card site"
+          [href]="p.link"
+          target="_blank"
+          rel="noopener noreferrer"
+          [attr.aria-label]="'Open ' + p.title + ' in a new tab'"
+          spotlight
+          reveal
+          [revealDelay]="i * 90"
+        >
+          <div class="shot">
+            <img [src]="p.image" [alt]="p.title + ' website'" loading="lazy" draggable="false" />
+            <span class="year">{{ p.year }}</span>
+            <span class="visit">
+              Visit site
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7" /><path d="M8 7h9v9" /></svg>
+            </span>
+          </div>
+          <div class="site-body">
+            <span class="cat">{{ p.category }}</span>
+            <h3>{{ p.title }}</h3>
+            <p>{{ p.description }}</p>
+            <div class="chips">
+              @for (t of p.tech; track t) { <span class="chip">{{ t }}</span> }
+            </div>
+          </div>
+        </a>
+      }
+    </div>
+
+    <div class="proj-cta" reveal>
+      <p>Want to build something memorable together?</p>
+      <a class="btn btn-primary" href="#contact">
+        Let's talk
+        <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /><path d="m13 5 7 7-7 7" /></svg>
+      </a>
+    </div>
+
+  </div>
+</section>
+
+<ng-template #caseCard let-s let-i="i">
+  <article class="card case" [attr.data-accent]="s.accent" spotlight reveal [revealDelay]="i * 90">
+    <div class="case-head">
+      <span class="logo" [class.has-img]="s.logo">
+        @if (s.logo) {
+          <img [src]="s.logo" [alt]="s.title + ' logo'" loading="lazy" draggable="false" />
+        } @else {
+          @switch (s.icon) {
+            @case ('blocks') {
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="1.5" /><rect x="13" y="3" width="8" height="8" rx="1.5" /><rect x="3" y="13" width="8" height="8" rx="1.5" /><rect x="13" y="13" width="8" height="8" rx="1.5" /></svg>
+            }
+            @case ('document') {
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z" /><path d="M14 3v6h6" /><path d="M9 13h6M9 17h4" /></svg>
+            }
+          }
+        }
+      </span>
+      <div class="case-metric">
+        <strong>{{ s.metric.value }}</strong>
+        <span>{{ s.metric.label }}</span>
+      </div>
+    </div>
+
+    <span class="badge">{{ s.badge }}</span>
+    <h3 class="title">{{ s.title }}</h3>
+    <p class="subtitle">{{ s.subtitle }}</p>
+    <p class="desc">{{ s.description }}</p>
+    <ul class="bullets">
+      @for (b of s.bullets; track b) { <li>{{ b }}</li> }
+    </ul>
+    <div class="chips">
+      @for (t of s.tech; track t) { <span class="chip">{{ t }}</span> }
+    </div>
+  </article>
+</ng-template>

@@ -1,0 +1,90 @@
+<div class="progress" [style.transform]="'scaleX(' + progress() + ')'" aria-hidden="true"></div>
+
+<header class="nav-wrap" [class.scrolled]="isScrolled()">
+  <nav class="navbar" aria-label="Main">
+
+    <a class="brand" href="#home" (click)="$event.preventDefault(); scrollToSection('home')" aria-label="Gokulakannan A — back to top">
+      <img class="brand-mark" src="assets/images/brand/logo.webp" alt="" width="40" height="40" draggable="false" />
+      <span class="brand-text">
+        <span class="brand-name">Gokulakannan</span>
+        <span class="brand-tag">Portfolio 2.0</span>
+      </span>
+    </a>
+
+    <ul class="links">
+      @for (item of navItems; track item.id) {
+        <li>
+          <a
+            [href]="'#' + item.id"
+            [class.active]="activeSection() === item.id"
+            (click)="$event.preventDefault(); scrollToSection(item.id)"
+          >{{ item.label }}</a>
+        </li>
+      }
+    </ul>
+
+    <div class="actions">
+      <button
+        type="button"
+        class="icon-btn"
+        (click)="toggleTheme()"
+        [attr.aria-label]="'Switch to ' + (currentTheme() === 'light' ? 'dark' : 'light') + ' theme'"
+      >
+        @if (currentTheme() === 'light') {
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+          </svg>
+        } @else {
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" />
+          </svg>
+        }
+      </button>
+
+      <button type="button" class="btn btn-primary hire" (click)="scrollToSection('contact')">
+        Hire me
+      </button>
+
+      <button
+        type="button"
+        class="icon-btn menu-btn"
+        [class.open]="isMenuOpen()"
+        (click)="toggleMenu()"
+        [attr.aria-expanded]="isMenuOpen()"
+        aria-controls="mobile-menu"
+        aria-label="Open menu"
+      >
+        <span></span><span></span>
+      </button>
+    </div>
+
+  </nav>
+</header>
+
+<div id="mobile-menu" class="mobile-menu" [class.open]="isMenuOpen()" [attr.aria-hidden]="!isMenuOpen()">
+  <ul>
+    @for (item of navItems; track item.id; let i = $index) {
+      <li [style.--i]="i">
+        <a
+          [href]="'#' + item.id"
+          [class.active]="activeSection() === item.id"
+          [attr.tabindex]="isMenuOpen() ? 0 : -1"
+          (click)="$event.preventDefault(); navigateAndClose(item.id)"
+        >
+          <span class="m-num">0{{ i + 1 }}</span>
+          {{ item.label }}
+        </a>
+      </li>
+    }
+  </ul>
+
+  <button
+    type="button"
+    class="btn btn-primary m-hire"
+    [attr.tabindex]="isMenuOpen() ? 0 : -1"
+    (click)="navigateAndClose('contact')"
+  >
+    Let's work together
+  </button>
+</div>
