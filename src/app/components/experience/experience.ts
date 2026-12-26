@@ -33,7 +33,7 @@ export class Experience {
     duration: 'March 2025 — Present',
     type: 'Full-Time',
     summary:
-      'I build products end to end: database, server, web, and native apps for iOS, Android, macOS and Windows.',
+      'I build Angular and TypeScript apps by hand, and deliver full-stack and native apps for iOS, Android, macOS and Windows with Claude Code.',
   };
 
   protected readonly milestones: Milestone[] = [
@@ -65,7 +65,7 @@ export class Experience {
       accent: 'pink',
     },
     {
-      text: 'Ship VIYU natively on macOS, iOS, Android and Windows with the same behaviour everywhere.',
+      text: 'Ship VIYU on macOS, iOS, Android and Windows with Claude Code, with the same behaviour everywhere.',
       icon: 'devices',
       accent: 'blue',
     },

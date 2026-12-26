@@ -56,9 +56,9 @@ export class Projects {
     subtitle: 'Native App · macOS, iOS, Android, Windows',
     description:
       "Muoooum's flagship app, built natively for four platforms. Business apps such as Clinic install into it.",
-    tech: ['Swift', 'Kotlin', 'C#', 'Real-Time Chat'],
+    tech: ['iOS & macOS', 'Android', 'Windows', 'Claude Code'],
     bullets: [
-      'Swift for macOS and iOS, Kotlin for Android, C# for Windows: one product.',
+      'One product on macOS, iOS, Android and Windows, built with Claude Code.',
       'Real-time chat and push notifications on every platform.',
       'Built-in app store for business apps.',
     ],

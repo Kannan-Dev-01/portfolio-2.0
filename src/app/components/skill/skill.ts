@@ -37,17 +37,17 @@ export class Skill {
     },
     {
       title: 'Full-Stack & Data',
-      subtitle: 'APIs, databases and real-time sync',
+      subtitle: 'APIs, data and real-time sync',
       icon: 'server',
       accent: 'cyan',
-      tags: ['REST APIs', 'Python', 'SQL & Migrations', 'Real-Time Sync'],
+      tags: ['REST API Integration', 'SQL (Basics)', 'PostgreSQL', 'Real-Time Sync'],
     },
     {
       title: 'Native & Mobile',
-      subtitle: 'One product on every platform',
+      subtitle: 'One product on every platform, built with Claude Code',
       icon: 'mobile',
       accent: 'pink',
-      tags: ['Android (Kotlin, Java)', 'iOS & macOS (Swift)', 'Windows (C#)', 'Capacitor'],
+      tags: ['iOS & macOS', 'Android', 'Windows', 'Capacitor', 'Java (Basics)'],
     },
     {
       title: 'Architecture & Practices',

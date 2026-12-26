@@ -55,7 +55,7 @@ export const STARTER_QUESTIONS = [
   'How can I contact you?',
 ];
 
-const MAIN_STACK = 'Angular, TypeScript, React, Python, SQL and PostgreSQL, Swift, Kotlin and C#, built AI-first with Claude Code';
+const MAIN_STACK = 'Angular and TypeScript, with SQL and Java basics, plus full-stack and native work built with Claude Code';
 
 const INTENTS: Intent[] = [
   // ---------- Small talk ----------
@@ -161,7 +161,7 @@ const INTENTS: Intent[] = [
     keys: ['backend', 'back end', 'server side', 'database', 'databases', 'db', 'api', 'rest', 'server', 'migration', 'schema', 'full stack', 'fullstack', 'data model'],
     answer: () => ({
       text:
-        'On the backend I design database schemas and re-runnable migrations (SQL, PostgreSQL), write REST APIs and Python server code, and push every data change to all signed-in users in real time. ' +
+        'I know SQL basics. With Claude Code I deliver the database, REST APIs and server code for the Clinic apps, with every data change pushed to all signed-in users in real time. ' +
         'In the Clinic apps the database, server and UI ship together in every release.',
       actions: [act.workflow],
       followUps: ['How do you handle real-time updates?', 'Tell me about the Clinic apps'],
@@ -182,7 +182,7 @@ const INTENTS: Intent[] = [
     keys: ['native', 'mobile', 'android', 'ios', 'iphone', 'ipad', 'macos', 'mac', 'windows', 'desktop', 'mobile app', 'native app', 'cross platform', 'app store', 'play store', 'signed', 'release build'],
     answer: () => ({
       text:
-        'Yes, I build native apps: VIYU runs natively on macOS and iOS (Swift), Android (Kotlin) and Windows (C#) as one product, with real-time chat and push notifications that behave the same everywhere. ' +
+        "Yes. I built VIYU for macOS, iOS, Android and Windows with Claude Code, as one product with real-time chat and push notifications. I don't write Swift, Kotlin or C# by hand; my hand-coding strength is Angular and TypeScript. " +
         'My personal Android apps, Nenai and KanakX, use Capacitor, and I handle signed app releases.',
       actions: [act.projects],
       followUps: ['What is VIYU?', 'What is Nenai?', 'What is KanakX?'],
@@ -201,7 +201,7 @@ const INTENTS: Intent[] = [
     keys: ['programming language', 'programming languages', 'coding language', 'which language', 'what language', 'languages do you', 'code in'],
     answer: () => ({
       text:
-        'I code in TypeScript and JavaScript (Angular, React), Python (server), SQL (PostgreSQL), Swift (iOS and macOS), Kotlin and Java (Android) and C# (Windows), plus HTML5 and SCSS. And I speak Tamil and English.',
+        'By hand I code in TypeScript and JavaScript (Angular), HTML5 and SCSS, and I know SQL and Java basics. For server and native code I use Claude Code. And I speak Tamil and English.',
       actions: [act.skills],
       followUps: ['What is your tech stack?', 'Do you build mobile apps?'],
     }),
@@ -231,8 +231,8 @@ const INTENTS: Intent[] = [
     answer: () => ({
       text:
         'Frontend: Angular, TypeScript, RxJS and Signals, React, HTML5 and SCSS, responsive mobile-first UI.\n' +
-        'Backend and data: REST APIs, Python, SQL and PostgreSQL, schema design, migrations, real-time sync, cloud releases.\n' +
-        'Native: Swift (iOS, macOS), Kotlin and Java (Android), C# (Windows), Capacitor, signed releases.\n' +
+        'Backend and data: REST API integration, SQL basics, PostgreSQL, real-time sync.\n' +
+        'Native: iOS, macOS, Android and Windows apps built with Claude Code; Capacitor; Java basics.\n' +
         'AI: Claude and Claude Code, agentic workflows, AI code review.\n' +
         'Practices: component-driven design, offline-first apps, Git and GitHub, PR reviews, testing, Agile/Scrum.',
       actions: [act.skills],
@@ -330,7 +330,7 @@ const INTENTS: Intent[] = [
     keys: ['viyu'],
     answer: () => ({
       text:
-        "VIYU is Muoooum's flagship app, built natively for macOS and iOS (Swift), Android (Kotlin) and Windows (C#) as one product. " +
+        "VIYU is Muoooum's flagship app for macOS, iOS, Android and Windows, which I build with Claude Code as one product. " +
         'It has real-time messaging and push notifications that behave the same on every platform, and it hosts business apps like Clinic, installed from its built-in app store.',
       actions: [act.projects],
       followUps: ['Tell me about the Clinic apps', 'Do you build mobile apps?'],
@@ -549,14 +549,14 @@ const KNOWN_TECH: Record<string, { name: string; line: string }> = {
   html: { name: 'HTML', line: 'HTML5 and SCSS on every web screen, plus table-based HTML emails that render the same in Outlook, Gmail and Apple Mail.' },
   css: { name: 'CSS', line: 'CSS3 and SCSS: responsive, themed layouts from 360 px to 1440 px, light and dark.' },
   scss: { name: 'SCSS', line: 'SCSS for theming and responsive layouts in all my Angular work.' },
-  python: { name: 'Python', line: 'Python is my server language: REST APIs for the Clinic apps.' },
-  sql: { name: 'SQL', line: 'SQL: database schemas and re-runnable migrations for the Clinic apps.' },
+  python: { name: 'Python', line: "Python: I don't write it by hand. The Clinic apps' Python server was built with Claude Code; my hand-coding strength is Angular and TypeScript." },
+  sql: { name: 'SQL', line: 'SQL: I know the basics, and the Clinic apps run on PostgreSQL.' },
   postgresql: { name: 'PostgreSQL', line: 'PostgreSQL is the database behind the Clinic apps: schemas, migrations and real-time data.' },
   postgres: { name: 'PostgreSQL', line: 'PostgreSQL is the database behind the Clinic apps: schemas, migrations and real-time data.' },
-  swift: { name: 'Swift', line: 'Swift: the VIYU app for macOS and iOS.' },
-  kotlin: { name: 'Kotlin', line: 'Kotlin: the VIYU app for Android.' },
-  java: { name: 'Java', line: 'Java: Android work, including the native alarm in Nenai that rings even in Do Not Disturb.' },
-  csharp: { name: 'C#', line: 'C#: the VIYU app for Windows.' },
+  swift: { name: 'Swift', line: "Swift: VIYU's macOS and iOS app was built with Claude Code. I don't write Swift by hand." },
+  kotlin: { name: 'Kotlin', line: "Kotlin: VIYU's Android app was built with Claude Code. I don't write Kotlin by hand." },
+  java: { name: 'Java', line: 'Java: I know the basics. Nenai has a native Java alarm that rings even in Do Not Disturb.' },
+  csharp: { name: 'C#', line: "C#: VIYU's Windows app was built with Claude Code. I don't write C# by hand." },
   capacitor: { name: 'Capacitor', line: 'Capacitor: my personal Android apps, Nenai and KanakX.' },
   httpclient: { name: 'HttpClient', line: "Angular's HttpClient with REST APIs in the Niral platform." },
 };
