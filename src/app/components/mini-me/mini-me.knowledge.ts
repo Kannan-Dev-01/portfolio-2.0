@@ -516,7 +516,7 @@ const INTENTS: Intent[] = [
     id: 'resume',
     keys: ['resume', 'cv', 'download', 'pdf', 'biodata', 'curriculum vitae'],
     answer: () => ({
-      text: 'Here is my resume as a two-page PDF, with my experience, projects, skills and education.',
+      text: 'Here is my resume as a one-page PDF, with my experience, projects, skills and education.',
       actions: [act.resume],
       followUps: ['How can I contact you?', 'What is your degree?'],
     }),
