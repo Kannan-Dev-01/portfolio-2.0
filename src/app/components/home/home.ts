@@ -27,7 +27,7 @@ export class Home implements OnInit, OnDestroy {
 
   protected readonly terminal: TerminalLine[] = [
     { kind: 'cmd', text: 'claude "build a clinic booking app"' },
-    { kind: 'ok', text: 'Open questions answered' },
+    { kind: 'ok', text: 'Requirements clarified' },
     { kind: 'ok', text: 'Database schema + migrations' },
     { kind: 'ok', text: 'REST APIs + real-time sync' },
     { kind: 'ok', text: 'Responsive UI · 360 → 1440 px' },
@@ -54,7 +54,7 @@ export class Home implements OnInit, OnDestroy {
   ];
 
   protected readonly stats = [
-    { value: this.years, label: 'Years building' },
+    { value: this.years, label: 'Years experience' },
     { value: '4', label: 'Native platforms' },
     { value: '8', label: 'Clinic apps' },
     { value: 'B.E.', label: 'ECE graduate' },

@@ -209,6 +209,12 @@ export class MiniMe implements OnDestroy {
 
   protected onResize(): void {
     this.sizeStage();
+    // A narrower screen (rotation, window resize): step back into view at once.
+    const maxX = window.innerWidth - this.width() - 8;
+    if (this.ready() && this.mode() === 'lane' && this.x > maxX) {
+      this.x = Math.max(0, maxX);
+      this.applyPosition();
+    }
   }
 
   protected onVisibility(): void {
@@ -613,7 +619,7 @@ export class MiniMe implements OnDestroy {
     this.open.set(true);
     this.stage?.cancelGesture();
     if (this.messages().length === 0) {
-      this.push('bot', "Vanakkam! I'm mini Kannan. Ask me anything about my skills, projects, experience or degree, or tap a question below.");
+      this.push('bot', "Hello! I'm mini Kannan. Ask me about my skills, projects, experience or education, or tap a question below.");
     }
     setTimeout(() => {
       this.input()?.nativeElement.focus({ preventScroll: true });

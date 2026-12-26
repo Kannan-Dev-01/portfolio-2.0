@@ -705,10 +705,10 @@ export function answerFor(question: string): ChatAnswer {
 
 /** Short line the guide says when the visitor reaches a section. */
 export const SECTION_LINES: Record<string, string> = {
-  home: "Vanakkam! I'm mini Kannan. Tap the chat button to ask me anything.",
+  home: "Hello! I'm mini Kannan. Tap the chat button to ask me anything.",
   skill: 'These are the tools I use every day.',
-  workflow: 'This is how I turn an idea into a full app with AI.',
+  workflow: 'This is how I take an idea to release.',
   experience: 'Building at Muoooum Software since March 2025.',
-  projects: 'VIYU runs on four platforms. Ask me about it!',
-  contact: "Ready to talk? I'd love to hear from you!",
+  projects: 'VIYU runs on four platforms. Ask me about it.',
+  contact: 'Ready to talk? Email or WhatsApp me.',
 };

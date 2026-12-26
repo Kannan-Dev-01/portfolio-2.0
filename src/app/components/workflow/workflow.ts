@@ -25,40 +25,40 @@ export class Workflow {
   protected readonly steps: WorkflowStep[] = [
     {
       title: 'Understand',
-      text: 'Read the concept and ask every open question as a real scenario before any code is written.',
+      text: 'Clarify every requirement before writing any code.',
       output: 'Clear requirements',
     },
     {
       title: 'Plan',
-      text: 'Split the work into database, server and UI, and agree the plan before building.',
+      text: 'Split the work into database, server and UI, and agree the plan.',
       output: 'Reviewed plan',
     },
     {
       title: 'Build with AI',
-      text: 'Build the schema and migrations, server APIs and the UI together, with Claude Code as my development partner.',
+      text: 'Build the schema, APIs and UI together with Claude Code.',
       output: 'Working full-stack app',
     },
     {
       title: 'Responsive',
-      text: 'Check every screen on phone, tablet, laptop and desktop, in light and dark, with no layout breaks.',
+      text: 'Check every screen on phone, tablet and desktop, in light and dark mode.',
       output: '360 px to 1440 px',
     },
     {
       title: 'Test',
-      text: 'Run database, server and full-flow tests, including two users changing data at the same time.',
+      text: 'Run database, API and end-to-end tests, including multiple users at once.',
       output: 'Passing test runs',
     },
     {
       title: 'Ship',
-      text: 'Open a reviewed pull request, fix the comments and release it to the users.',
+      text: 'Merge a reviewed pull request and release to users.',
       output: 'Released app',
     },
   ];
 
   protected readonly deliverables: Deliverable[] = [
-    { value: 'DB', label: 'Schema, migrations & data' },
-    { value: 'API', label: 'Server endpoints & real-time sync' },
-    { value: 'UI', label: 'Responsive web & native screens' },
+    { value: 'DB', label: 'Schema and migrations' },
+    { value: 'API', label: 'Endpoints and real-time sync' },
+    { value: 'UI', label: 'Responsive web and native screens' },
     { value: 'QA', label: 'Tests before every release' },
   ];
 

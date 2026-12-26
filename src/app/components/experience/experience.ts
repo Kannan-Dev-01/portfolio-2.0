@@ -33,24 +33,19 @@ export class Experience {
     duration: 'March 2025 — Present',
     type: 'Full-Time',
     summary:
-      'Building complete products end to end — database, server, web and native apps for iOS, Android, macOS and Windows — with AI as my everyday development partner.',
+      'I build products end to end: database, server, web, and native apps for iOS, Android, macOS and Windows.',
   };
 
   protected readonly milestones: Milestone[] = [
     {
       date: 'Mar 2025',
       title: 'Frontend',
-      text: 'Joined as a Software Engineer building Angular applications and a reusable UI component library.',
+      text: 'Built Angular applications and a reusable UI component library.',
     },
     {
       date: 'Mar 2026',
-      title: 'Full-Stack + Native, AI-First',
-      text: 'Moved to full-stack and native development: the VIYU app on four platforms and an eight-app Clinic domain, all built with Claude.',
-    },
-    {
-      date: 'Today',
-      title: 'Complete Apps with AI',
-      text: 'Take an idea to a complete, responsive full-stack app on my own — database, server, web and native — with AI as my development partner.',
+      title: 'Full-Stack & Native',
+      text: 'Building VIYU on four platforms and an eight-app Clinic domain, end to end.',
     },
   ];
 
@@ -65,32 +60,32 @@ export class Experience {
 
   protected readonly contributions: Contribution[] = [
     {
-      text: 'Build complete full-stack apps AI-first with Claude — from concept questions and planning to code, tests and review.',
+      text: 'Use Claude Code across the full cycle: requirements, planning, code, tests and review.',
       icon: 'ai',
       accent: 'pink',
     },
     {
-      text: 'Ship the VIYU native app on macOS, iOS, Android and Windows, keeping behaviour the same on every platform.',
+      text: 'Ship VIYU natively on macOS, iOS, Android and Windows with the same behaviour everywhere.',
       icon: 'devices',
       accent: 'blue',
     },
     {
-      text: 'Develop a complete Clinic domain of eight connected applications, with the database, server and UI delivered together.',
+      text: 'Develop eight connected Clinic apps, delivering database, server and UI together.',
       icon: 'clinic',
       accent: 'lime',
     },
     {
-      text: 'Design database schemas and migrations, write server APIs, and keep data in sync between users in real time.',
+      text: 'Design schemas and migrations, build REST APIs, and sync data in real time.',
       icon: 'database',
       accent: 'cyan',
     },
     {
-      text: 'Built a shared UI component library and the Niral enterprise platform for managing users, content and applications.',
+      text: 'Built the Niral enterprise platform and a shared Angular component library.',
       icon: 'blocks',
       accent: 'blue',
     },
     {
-      text: 'Work with product owners and testers in an Agile team, from first concept questions through release.',
+      text: 'Work with product owners and testers in an Agile team, from requirements to release.',
       icon: 'team',
       accent: 'amber',
     },

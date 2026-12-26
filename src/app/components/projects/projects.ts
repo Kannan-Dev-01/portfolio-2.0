@@ -38,32 +38,41 @@ interface CaseStudy {
 })
 export class Projects {
   protected readonly platforms = ['macOS', 'iOS', 'Android', 'Windows'];
-  protected readonly clinicTiles = Array.from({ length: 8 }, (_, i) => i);
+  /** Line icons for the eight clinic apps (drawn here; the real app icons are not public). */
+  protected readonly clinicTiles = [
+    'clinic',
+    'staff',
+    'patients',
+    'consult',
+    'appointments',
+    'billing',
+    'pharmacy',
+    'reports',
+  ].map((key, i) => ({ key, i }));
 
   protected readonly viyu = {
     title: 'VIYU',
     logo: 'assets/images/logos/viyu.png',
     subtitle: 'Native App · macOS, iOS, Android, Windows',
     description:
-      "Muoooum's flagship app, built natively for four platforms with real-time chat and push notifications — and the home that business apps such as Clinic install into.",
+      "Muoooum's flagship app, built natively for four platforms. Business apps such as Clinic install into it.",
     tech: ['Swift', 'Kotlin', 'C#', 'Real-Time Chat'],
     bullets: [
-      'Native apps for macOS and iOS (Swift), Android (Kotlin) and Windows (C#), designed as one product.',
-      'Real-time messaging and push notifications that behave the same on every platform.',
-      "Hosts Muoooum's business apps, installed from its built-in app store.",
+      'Swift for macOS and iOS, Kotlin for Android, C# for Windows: one product.',
+      'Real-time chat and push notifications on every platform.',
+      'Built-in app store for business apps.',
     ],
   };
 
   protected readonly clinic = {
     title: 'Clinic Domain',
-    subtitle: 'Complete Clinic Management · 8 Applications',
+    subtitle: 'Clinic Management · 8 Applications',
     description:
-      'A complete clinic management domain of eight connected applications, each delivered with its database, server and interface together.',
+      "Eight connected apps for a clinic's daily operations, on one shared data model.",
     tech: ['Full-Stack', 'SQL', 'Real-Time Sync', 'Claude'],
     bullets: [
-      "Eight applications covering the clinic's day-to-day work on one shared data model.",
-      'Database migrations, server APIs and UI built and released together for every app.',
-      'Changes appear instantly for every user, with request and approval flows.',
+      'Database, server APIs and UI built and released together for each app.',
+      'Live updates for every user, with request and approval flows.',
     ],
   };
 
@@ -71,14 +80,14 @@ export class Projects {
     {
       title: 'Nenai',
       logo: 'assets/images/logos/nenai.png',
-      subtitle: 'நினை · Eye-Drop & Routine Tracker',
+      subtitle: 'Eye-Drop and Medicine Reminder',
       description:
-        'Built for recovering from eye surgery: every medicine gets its own schedule and taper, and the dose alarm keeps ringing until it is answered — even in Do Not Disturb.',
+        'Built for eye-surgery recovery. Each medicine has its own schedule, and the alarm rings until answered, even in Do Not Disturb.',
       tech: ['React', 'TypeScript', 'Capacitor', 'Java'],
       bullets: [
-        'One schedule per medicine, each tapering on its own clock, with cap colours to pick the right bottle.',
-        "A native Java alarm on Android's alarm stream that re-arms itself on every dose, edit and reboot.",
-        'Fully offline with no internet permission, dark by default, in a large low-vision font.',
+        'Separate tapering schedule per medicine, with cap colours to find the right bottle.',
+        'Native Java alarm that resets itself after every dose, edit and restart.',
+        'Fully offline, with a large, easy-to-read font.',
       ],
       badge: 'Personal · Android',
       accent: 'cyan',
@@ -89,12 +98,12 @@ export class Projects {
       logo: 'assets/images/logos/kanakx.png',
       subtitle: 'Track · Split · Balance',
       description:
-        'A budget and expense app for phone and tablet that also splits bills with friends and keeps track of who owes whom — fully offline.',
+        'Budget and expense tracker for phone and tablet that also splits bills with friends. Fully offline.',
       tech: ['Angular', 'Signals', 'Capacitor', 'SVG Charts'],
       bullets: [
-        'Six screens with budgets on three scopes, friend splits and settlements, in light and dark themes.',
-        'Exports to Excel, CSV, PDF and image, plus AES-256 encrypted backups that restore with a preview and undo.',
-        'Every figure verified against a reference build — a CSV round-trip keeps ₹98,685.34 exact across 116 records.',
+        'Budgets, bill splits and settlements, in light and dark themes.',
+        'Export to Excel, CSV, PDF and image, with AES-256 encrypted backups.',
+        'Totals verified to the paisa across 116 test records.',
       ],
       badge: 'Personal · Android',
       accent: 'amber',
@@ -106,13 +115,13 @@ export class Projects {
     {
       title: 'Niral',
       logo: 'assets/images/logos/niral.png',
-      subtitle: 'Centralized Enterprise Management Platform',
+      subtitle: 'Enterprise Management Platform',
       description:
-        'A centralized Angular platform for managing users, content and applications — consolidating several siloed systems into one interface.',
+        'One Angular platform for managing users, content and applications, replacing several separate systems.',
       tech: ['Angular', 'TypeScript', 'REST APIs', 'HttpClient'],
       bullets: [
-        'Core Angular shell with role-based routing and lazy-loaded feature modules.',
-        'User Management, Content Management, API Tester and Application Control modules.',
+        'Role-based routing with lazy-loaded modules.',
+        'Modules for users, content, API testing and application control.',
       ],
       badge: 'Internal Product',
       accent: 'blue',
@@ -123,11 +132,11 @@ export class Projects {
       icon: 'blocks',
       subtitle: 'Reusable Component System',
       description:
-        'An in-house Angular component library — form controls, file and image uploaders and dynamic UI primitives — with no third-party bloat.',
+        'In-house Angular library of form controls, file uploaders and other reusable components.',
       tech: ['Angular', 'TypeScript', 'SCSS'],
       bullets: [
-        'Consistent APIs and predictable theming across every component.',
-        'An internal testing tool to check each component in isolation.',
+        'Consistent APIs and theming across every component.',
+        'Internal tool to test each component on its own.',
       ],
       badge: 'Library',
       accent: 'pink',
@@ -136,13 +145,12 @@ export class Projects {
     {
       title: 'Payslip & Leave Emails',
       icon: 'document',
-      subtitle: 'Single-File Responsive HTML Emails',
+      subtitle: 'Responsive HTML Emails',
       description:
-        'A print-friendly payslip and gender-aware leave-tracking emails in one HTML file, built to render reliably in every major email client.',
+        'Payslip and leave emails in a single HTML file that display correctly in every major email client.',
       tech: ['HTML5', 'CSS3', 'Table Layouts'],
       bullets: [
-        'Table-based layouts for cross-client compatibility.',
-        'Pixel-stable in Outlook, Gmail and Apple Mail, and in print.',
+        'Consistent in Outlook, Gmail, Apple Mail and print.',
       ],
       badge: 'Email Template',
       accent: 'lime',
@@ -155,7 +163,7 @@ export class Projects {
       title: 'Triyom Software',
       category: 'Corporate',
       description:
-        "Flagship corporate site representing Triyom's brand, services and engineering capabilities, with polished motion and a structured layout.",
+        "Corporate site presenting Triyom's brand, services and engineering work.",
       image: 'assets/images/projects/software.webp',
       tech: ['Angular', 'TypeScript', 'SCSS'],
       year: '2025',
@@ -165,7 +173,7 @@ export class Projects {
       title: 'Triyom Media',
       category: 'Media & Entertainment',
       description:
-        "A modern, responsive site showcasing Triyom's media services with smooth animations and a clean component architecture.",
+        "Responsive site for Triyom's media services, with smooth animations.",
       image: 'assets/images/projects/media.webp',
       tech: ['Angular', 'SCSS', 'Responsive'],
       year: '2025',
@@ -175,7 +183,7 @@ export class Projects {
       title: 'Sara Preschool',
       category: 'Education',
       description:
-        'A cheerful, family-friendly preschool site with playful typography, parent resources and a simple admission flow.',
+        'Family-friendly preschool site with parent resources and a simple admission form.',
       image: 'assets/images/projects/sara-preschool.webp',
       tech: ['Angular', 'HTML5', 'CSS3'],
       year: '2025',

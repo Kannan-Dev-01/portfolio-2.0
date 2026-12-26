@@ -33,39 +33,36 @@ export class Skill {
       subtitle: 'Fast, responsive interfaces',
       icon: 'frontend',
       accent: 'blue',
-      tags: ['Angular', 'React', 'TypeScript', 'RxJS & Signals', 'HTML5 / SCSS', 'Responsive Design', 'Mobile-First UI'],
+      tags: ['Angular', 'React', 'TypeScript', 'RxJS & Signals', 'HTML5 / SCSS', 'Responsive Design'],
     },
     {
       title: 'Full-Stack & Data',
-      subtitle: 'Server, database and sync',
+      subtitle: 'APIs, databases and real-time sync',
       icon: 'server',
       accent: 'cyan',
-      tags: ['REST APIs', 'Python Server Development', 'SQL & Migrations', 'Real-Time Sync', 'Cloud Releases'],
+      tags: ['REST APIs', 'Python', 'SQL & Migrations', 'Real-Time Sync'],
     },
     {
       title: 'Native & Mobile',
-      subtitle: 'One product on every device',
+      subtitle: 'One product on every platform',
       icon: 'mobile',
       accent: 'pink',
-      tags: ['Android (Kotlin / Java)', 'iOS & macOS (Swift)', 'Windows (C#)', 'Capacitor', 'Signed App Releases'],
+      tags: ['Android (Kotlin, Java)', 'iOS & macOS (Swift)', 'Windows (C#)', 'Capacitor'],
     },
     {
       title: 'Architecture & Practices',
       subtitle: 'How I structure products',
       icon: 'architecture',
       accent: 'amber',
-      tags: ['Component-Driven Design', 'Multi-App Domains', 'Offline-First Apps', 'Git', 'Agile / Scrum'],
+      tags: ['Component-Based Design', 'Offline-First Apps', 'Git', 'Agile / Scrum'],
     },
   ];
 
   protected readonly aiTags = [
-    'Claude',
     'Claude Code',
-    'Complete Apps End to End',
+    'End-to-End Delivery',
     'AI Pair Programming',
-    'Agentic Workflows',
     'AI Code Review',
-    'Spec-Driven Prompts',
   ];
 
   protected readonly aiFlow = ['Idea', 'Database', 'API', 'UI', 'Tests', 'Release'];
