@@ -29,6 +29,11 @@
                 "glob": "**/!(*.scss)",
                 "input": "public/assets",
                 "output": "assets"
+              },
+              {
+                "glob": "favicon.*",
+                "input": "public",
+                "output": "."
               }
             ],
             "styles": [
