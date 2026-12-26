@@ -16,7 +16,7 @@ NAME_FILE = "Gokulakannan_A_Software_Engineer_Resume"
 
 RESUME = {
     "name": "GOKULAKANNAN A",
-    "headline": "Software Engineer | Angular | TypeScript | Full-Stack Development | Native Apps",
+    "headline": "Software Engineer | Angular | TypeScript | Frontend Development | AI-Assisted Development",
     "contact": [
         ("Chennai, India", None),
         ("+91 9150152227", "tel:+919150152227"),
@@ -26,17 +26,17 @@ RESUME = {
         ("Portfolio: kannan-dev-01.github.io/portfolio-2.0", "https://kannan-dev-01.github.io/portfolio-2.0/"),
     ],
     "summary": (
-        "Software Engineer with 1.8+ years of experience building full-stack web and native applications "
-        "with Angular, TypeScript, Python and SQL. Delivered an eight-application clinic management suite "
-        "and a cross-platform app for iOS, macOS, Android and Windows. Uses AI-assisted development "
-        "(Claude Code) to deliver tested, reviewed code faster."
+        "Software Engineer with 1.8+ years of experience and strong hands-on skills in Angular and "
+        "TypeScript. Uses AI-assisted development (Claude Code) to deliver full-stack features and native "
+        "apps for iOS, macOS, Android and Windows. Delivered an eight-application clinic management suite "
+        "and a 20+ component Angular UI library."
     ),
     "skills": [
-        ("Languages", "TypeScript, JavaScript, Python, SQL, Swift, Kotlin, Java, C#"),
-        ("Frontend", "Angular, React, RxJS, Angular Signals, HTML5, CSS3, SCSS, Responsive Design"),
-        ("Backend and Database", "REST APIs, PostgreSQL, Database Design, Migrations, Real-Time Sync"),
-        ("Mobile and Desktop", "iOS, macOS, Android, Windows, Capacitor"),
-        ("Tools and Practices", "Git, GitHub, Unit Testing, Code Review, Agile/Scrum, Claude Code"),
+        ("Frontend", "Angular, TypeScript, JavaScript (ES6+), RxJS, Angular Signals, React, HTML5, CSS3, SCSS, Responsive Design"),
+        ("Backend and Database", "REST API Integration, SQL (Basics), PostgreSQL"),
+        ("Other Languages", "Java (Basics)"),
+        ("AI-Assisted Development", "Claude Code for full-stack features and native iOS, macOS, Android and Windows apps"),
+        ("Tools and Practices", "Git, GitHub, Unit Testing, Code Review, Agile/Scrum, Performance Optimization"),
     ],
     "experience": [
         {
@@ -44,18 +44,19 @@ RESUME = {
             "company": "Muoooum Software (formerly Triyom Software), Chennai",
             "dates": "Mar 2025 – Present",
             "bullets": [
-                "Develop full-stack features end to end: database, REST APIs and Angular UI.",
-                "Built an eight-application clinic management suite on a shared data model.",
-                "Develop VIYU, a native app for iOS, macOS, Android and Windows.",
+                "Build Angular and TypeScript features by hand, from UI components to REST API integration.",
                 "Built a reusable Angular component library of 20+ components.",
                 "Improved page load performance with lazy loading and code splitting.",
+                "Deliver full-stack features (database, APIs and UI) with AI-assisted development in Claude Code.",
+                "Built an eight-application clinic management suite on a shared data model.",
+                "Develop VIYU, a native app for iOS, macOS, Android and Windows, using Claude Code.",
                 "Collaborate with product owners and QA in Agile sprints.",
             ],
         }
     ],
     "projects": [
-        ("Clinic Management Suite", "Angular, Python, PostgreSQL", "Eight connected applications for daily clinic operations."),
-        ("VIYU Cross-Platform App", "Swift, Kotlin, C#", "Real-time chat app with a built-in app store, on four platforms."),
+        ("Clinic Management Suite", "Angular, TypeScript, PostgreSQL, Claude Code", "Eight connected applications for daily clinic operations."),
+        ("VIYU Cross-Platform App", "iOS, macOS, Android, Windows, Claude Code", "Real-time chat app with a built-in app store, on four platforms."),
         ("Niral Enterprise Platform", "Angular, TypeScript, REST APIs", "Central platform for managing users, content and applications."),
         ("Nenai", "React, Capacitor, Java", "Offline Android medicine reminder app."),
         ("KanakX", "Angular, Capacitor", "Offline Android budget and bill-splitting app."),
@@ -123,12 +124,12 @@ def build_html(r: dict) -> str:
 <meta charset="utf-8">
 <title>{esc(r['name'].title())} – Resume</title>
 <style>
-  @page {{ size: A4; margin: 14mm 16mm; }}
-  body {{ font-family: Calibri, Arial, Helvetica, sans-serif; font-size: 10.5pt; line-height: 1.4; color: #000; margin: 0; }}
+  @page {{ size: A4; margin: 12mm 15mm; }}
+  body {{ font-family: Calibri, Arial, Helvetica, sans-serif; font-size: 10.5pt; line-height: 1.32; color: #000; margin: 0; }}
   h1 {{ font-size: 20pt; margin: 0; text-align: center; letter-spacing: 0.5pt; }}
   .headline {{ text-align: center; font-size: 11pt; margin: 2pt 0; }}
   .contact {{ text-align: center; font-size: 10pt; margin: 0 0 6pt; }}
-  h2 {{ font-size: 11.5pt; text-transform: uppercase; border-bottom: 1px solid #000; margin: 11pt 0 4pt; padding-bottom: 1pt; }}
+  h2 {{ font-size: 11.5pt; text-transform: uppercase; border-bottom: 1px solid #000; margin: 9pt 0 3pt; padding-bottom: 1pt; }}
   h3 {{ font-size: 10.5pt; margin: 4pt 0 1pt; }}
   a {{ color: #000; text-decoration: none; }}
   p {{ margin: 0 0 3pt; }}
@@ -156,8 +157,8 @@ def build_docx(r: dict, path: pathlib.Path) -> None:
     doc = Document()
     sec = doc.sections[0]
     sec.page_height, sec.page_width = Mm(297), Mm(210)
-    sec.top_margin = sec.bottom_margin = Mm(14)
-    sec.left_margin = sec.right_margin = Mm(16)
+    sec.top_margin = sec.bottom_margin = Mm(12)
+    sec.left_margin = sec.right_margin = Mm(15)
 
     normal = doc.styles["Normal"]
     normal.font.name = "Calibri"
@@ -196,7 +197,31 @@ def build_docx(r: dict, path: pathlib.Path) -> None:
 
     para(r["name"], bold=True, size=20, align=WD_ALIGN_PARAGRAPH.CENTER, after=1)
     para(r["headline"], size=11, align=WD_ALIGN_PARAGRAPH.CENTER, after=1)
-    para(" | ".join(t for t, _ in r["contact"]), size=10, align=WD_ALIGN_PARAGRAPH.CENTER, after=4)
+    def link(paragraph, text, url):
+        rid = paragraph.part.relate_to(url, "http://schemas.openxmlformats.org/officeDocument/2006/relationships/hyperlink", is_external=True)
+        h = OxmlElement("w:hyperlink")
+        h.set(qn("r:id"), rid)
+        run = OxmlElement("w:r")
+        rpr = OxmlElement("w:rPr")
+        size = OxmlElement("w:sz")
+        size.set(qn("w:val"), "20")
+        rpr.append(size)
+        run.append(rpr)
+        t = OxmlElement("w:t")
+        t.text = text
+        t.set(qn("xml:space"), "preserve")
+        run.append(t)
+        h.append(run)
+        paragraph._p.append(h)
+
+    cp = para(align=WD_ALIGN_PARAGRAPH.CENTER, after=4)
+    for i, (text, url) in enumerate(r["contact"]):
+        if i:
+            cp.add_run(" | ").font.size = Pt(10)
+        if url:
+            link(cp, text, url)
+        else:
+            cp.add_run(text).font.size = Pt(10)
 
     heading("Professional Summary")
     para(r["summary"])
