@@ -22,7 +22,7 @@ export class Home implements OnDestroy {
   protected readonly resumeUrl = 'assets/document/Gokulakannan_A_Software_Engineer_Resume.pdf';
   protected readonly resumeFileName = 'Gokulakannan_A_Software_Engineer_Resume.pdf';
 
-  protected readonly words = ['full-stack apps', 'native apps', 'responsive UIs', 'real products'];
+  protected readonly words = ['web apps', 'UI libraries', 'responsive UIs', 'real products'];
   protected readonly wordIndex = signal(0);
 
   protected readonly terminal: TerminalLine[] = [
