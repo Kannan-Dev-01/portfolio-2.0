@@ -33,10 +33,9 @@ RESUME = {
     ),
     "skills": [
         ("Frontend", "Angular, TypeScript, JavaScript (ES6+), RxJS, Angular Signals, React, HTML5, CSS3, SCSS, Responsive Design"),
-        ("Backend and Database", "REST API Integration, SQL (Basics), PostgreSQL"),
-        ("Other Languages", "Java (Basics)"),
-        ("AI-Assisted Development", "Claude Code for full-stack features and native iOS, macOS, Android and Windows apps"),
-        ("Tools and Practices", "Git, GitHub, Unit Testing, Code Review, Agile/Scrum, Performance Optimization"),
+        ("Backend and Database", "REST API Integration, PostgreSQL, SQL (Basics), Java (Basics), Schema Design and SQL Migrations (with Claude Code)"),
+        ("AI-Assisted Development", "Claude Code for full-stack and native iOS, macOS, Android and Windows apps"),
+        ("Quality and Practices", "Git, GitHub Pull Requests with CI Checks, Unit Testing, SQL Smoke Tests, Code Review, Accessibility, Responsive Testing (360–1440 px), Agile/Scrum"),
     ],
     "experience": [
         {
@@ -45,22 +44,23 @@ RESUME = {
             "dates": "Mar 2025 – Present",
             "bullets": [
                 "Build Angular and TypeScript features by hand, from UI components to REST API integration.",
-                "Built a reusable Angular component library of 20+ components.",
+                "Built a reusable library of 20+ Angular components with labelled controls and keyboard support.",
                 "Improved page load performance with lazy loading and code splitting.",
-                "Deliver full-stack features (database, APIs and UI) with AI-assisted development in Claude Code.",
-                "Built an eight-application clinic management suite on a shared data model.",
+                "Deliver full-stack features with Claude Code: plan PostgreSQL schema changes, review server APIs and SQL migrations, and test each migration twice on a database copy.",
+                "Built an eight-application clinic suite on a shared data model, with real-time updates across users.",
+                "Test screens at 360 to 1440 px; run unit and SQL smoke tests; ship via pull requests with CI checks.",
                 "Develop VIYU, a native app for iOS, macOS, Android and Windows, using Claude Code.",
                 "Collaborate with product owners and QA in Agile sprints.",
             ],
         }
     ],
     "projects": [
-        ("Clinic Management Suite", "Angular, TypeScript, PostgreSQL, Claude Code", "Eight connected applications for daily clinic operations."),
-        ("VIYU Cross-Platform App", "iOS, macOS, Android, Windows, Claude Code", "Real-time chat app with a built-in app store, on four platforms."),
-        ("Niral Enterprise Platform", "Angular, TypeScript, REST APIs", "Central platform for managing users, content and applications."),
+        ("Clinic Management Suite", "Angular, TypeScript, PostgreSQL, Claude Code", "Eight connected apps for daily clinic operations."),
+        ("VIYU Cross-Platform App", "iOS, macOS, Android, Windows, Claude Code", "Real-time chat app with a built-in app store."),
+        ("Niral Enterprise Platform", "Angular, TypeScript, REST APIs", "Platform for managing users, content and apps."),
         ("Nenai", "React, Capacitor, Java", "Offline Android medicine reminder app."),
         ("KanakX", "Angular, Capacitor", "Offline Android budget and bill-splitting app."),
-        ("Company Websites", "Angular, SCSS", "Responsive websites for Triyom Software, Triyom Media and Sara Preschool."),
+        ("Company Websites", "Angular, SCSS", "Responsive sites for Triyom Software, Triyom Media, Sara Preschool."),
     ],
     "education": [
         {
@@ -125,7 +125,7 @@ def build_html(r: dict) -> str:
 <title>{esc(r['name'].title())} – Resume</title>
 <style>
   @page {{ size: A4; margin: 12mm 15mm; }}
-  body {{ font-family: Calibri, Arial, Helvetica, sans-serif; font-size: 10.5pt; line-height: 1.32; color: #000; margin: 0; }}
+  body {{ font-family: Calibri, Arial, Helvetica, sans-serif; font-size: 10.5pt; line-height: 1.27; color: #000; margin: 0; }}
   h1 {{ font-size: 20pt; margin: 0; text-align: center; letter-spacing: 0.5pt; }}
   .headline {{ text-align: center; font-size: 11pt; margin: 2pt 0; }}
   .contact {{ text-align: center; font-size: 10pt; margin: 0 0 6pt; }}
