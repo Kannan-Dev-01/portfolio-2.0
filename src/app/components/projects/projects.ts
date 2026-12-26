@@ -12,6 +12,8 @@ interface LiveProject {
   tech: string[];
   year: string;
   link: string;
+  /** What I did myself, in one line. */
+  myPart: string;
 }
 
 type CaseIcon = 'enterprise' | 'blocks' | 'document' | 'eye' | 'wallet';
@@ -25,6 +27,8 @@ interface CaseStudy {
   badge: string;
   accent: string;
   metric: { value: string; label: string };
+  /** What I did myself, in one line (work projects only). */
+  myPart?: string;
   logo?: string;
   icon?: CaseIcon;
 }
@@ -62,6 +66,7 @@ export class Projects {
       'Real-time chat and push notifications on every platform.',
       'Built-in app store for business apps.',
     ],
+    myPart: 'I develop features and test the app on all four platforms. The native code is built with Claude Code.',
   };
 
   protected readonly clinic = {
@@ -74,6 +79,8 @@ export class Projects {
       'Database, server APIs and UI built and released together for each app.',
       'Live updates for every user, with request and approval flows.',
     ],
+    myPart:
+      'I hand-build the Angular screens and reusable components. The server and database are built with Claude Code, and I plan, review and test them.',
   };
 
   protected readonly personal: CaseStudy[] = [
@@ -126,6 +133,7 @@ export class Projects {
       badge: 'Internal Product',
       accent: 'blue',
       metric: { value: '4', label: 'Core modules' },
+      myPart: 'I build Angular and TypeScript screens connected to REST APIs, with reusable components and responsive layouts.',
     },
     {
       title: 'UI Component Library',
@@ -141,6 +149,7 @@ export class Projects {
       badge: 'Library',
       accent: 'pink',
       metric: { value: '20+', label: 'Components' },
+      myPart: 'I built the components by hand in Angular, TypeScript and SCSS.',
     },
     {
       title: 'Payslip & Leave Emails',
@@ -155,6 +164,7 @@ export class Projects {
       badge: 'Email Template',
       accent: 'lime',
       metric: { value: '1', label: 'HTML file' },
+      myPart: 'I hand-coded the HTML and CSS and checked it in each email client.',
     },
   ];
 
@@ -168,6 +178,7 @@ export class Projects {
       tech: ['Angular', 'TypeScript', 'SCSS'],
       year: '2025',
       link: 'https://triyomsoftware.com',
+      myPart: 'Built by hand with Angular and SCSS.',
     },
     {
       title: 'Triyom Media',
@@ -178,6 +189,7 @@ export class Projects {
       tech: ['Angular', 'SCSS', 'Responsive'],
       year: '2025',
       link: 'https://triyommedia.com',
+      myPart: 'Built by hand with Angular and SCSS.',
     },
     {
       title: 'Sara Preschool',
@@ -188,6 +200,7 @@ export class Projects {
       tech: ['Angular', 'HTML5', 'CSS3'],
       year: '2025',
       link: 'https://sarapreschool.com',
+      myPart: 'Built by hand with Angular and SCSS.',
     },
   ];
 }

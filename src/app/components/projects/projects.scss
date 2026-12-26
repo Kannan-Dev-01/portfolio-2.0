@@ -121,6 +121,23 @@
   color: var(--text-2);
 }
 
+/* One line on what I did myself, set apart from the project description. */
+.my-part {
+  margin-top: 12px;
+  padding: 9px 12px;
+  border-left: 3px solid var(--blue);
+  border-radius: 4px var(--radius-md) var(--radius-md) 4px;
+  background: color-mix(in srgb, var(--blue) 8%, transparent);
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: var(--text-1);
+
+  strong {
+    font-weight: 600;
+    color: var(--blue);
+  }
+}
+
 .bullets {
   list-style: none;
   margin: 16px 0 20px;
@@ -481,6 +498,12 @@
       font-size: 14px;
       line-height: 1.65;
       color: var(--text-2);
+    }
+
+    p.my-part {
+      margin: -6px 0 18px;
+      font-size: 13px;
+      color: var(--text-1);
     }
   }
 }

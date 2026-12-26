@@ -42,6 +42,7 @@
           <h3 class="title">{{ viyu.title }}</h3>
           <p class="subtitle">{{ viyu.subtitle }}</p>
           <p class="desc">{{ viyu.description }}</p>
+          <p class="my-part"><strong>My part:</strong> {{ viyu.myPart }}</p>
           <ul class="bullets">
             @for (b of viyu.bullets; track b) { <li>{{ b }}</li> }
           </ul>
@@ -98,6 +99,7 @@
           <h3 class="title">{{ clinic.title }}</h3>
           <p class="subtitle">{{ clinic.subtitle }}</p>
           <p class="desc">{{ clinic.description }}</p>
+          <p class="my-part"><strong>My part:</strong> {{ clinic.myPart }}</p>
           <ul class="bullets">
             @for (b of clinic.bullets; track b) { <li>{{ b }}</li> }
           </ul>
@@ -157,6 +159,7 @@
             <span class="cat">{{ p.category }}</span>
             <h3>{{ p.title }}</h3>
             <p>{{ p.description }}</p>
+            <p class="my-part"><strong>My part:</strong> {{ p.myPart }}</p>
             <div class="chips">
               @for (t of p.tech; track t) { <span class="chip">{{ t }}</span> }
             </div>
@@ -203,6 +206,9 @@
     <h3 class="title">{{ s.title }}</h3>
     <p class="subtitle">{{ s.subtitle }}</p>
     <p class="desc">{{ s.description }}</p>
+    @if (s.myPart) {
+      <p class="my-part"><strong>My part:</strong> {{ s.myPart }}</p>
+    }
     <ul class="bullets">
       @for (b of s.bullets; track b) { <li>{{ b }}</li> }
     </ul>
