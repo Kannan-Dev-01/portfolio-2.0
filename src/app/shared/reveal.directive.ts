@@ -1,4 +1,5 @@
-import { Directive, ElementRef, OnDestroy, OnInit, inject, input } from '@angular/core';
+import { isPlatformBrowser } from '@angular/common';
+import { Directive, ElementRef, OnDestroy, OnInit, PLATFORM_ID, inject, input } from '@angular/core';
 
 /** Fades and lifts an element in the first time it scrolls into view. */
 @Directive({
@@ -13,9 +14,15 @@ export class RevealDirective implements OnInit, OnDestroy {
   readonly revealDelay = input<number>(0);
 
   private readonly el = inject(ElementRef<HTMLElement>);
+  private readonly isBrowser = isPlatformBrowser(inject(PLATFORM_ID));
   private observer?: IntersectionObserver;
 
   ngOnInit(): void {
+    // Pre-rendering: leave the element as is. Without JavaScript the CSS shows it anyway.
+    if (!this.isBrowser) {
+      return;
+    }
+
     const node = this.el.nativeElement as HTMLElement;
 
     if (typeof IntersectionObserver === 'undefined') {

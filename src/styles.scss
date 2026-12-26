@@ -283,9 +283,11 @@ img {
 
 /* =========================================================
    SCROLL REVEAL (driven by the reveal directive)
+   Hidden only when JavaScript runs (html.js is set in index.html),
+   so readers without JavaScript still see every section.
    ========================================================= */
 
-.reveal {
+html.js .reveal {
   opacity: 0;
   transform: translateY(32px);
   filter: blur(6px);
@@ -359,7 +361,7 @@ img {
     transition-delay: 0ms !important;
   }
 
-  .reveal {
+  html.js .reveal {
     opacity: 1;
     transform: none;
     filter: none;

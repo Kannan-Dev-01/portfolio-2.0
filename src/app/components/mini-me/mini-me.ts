@@ -66,6 +66,8 @@ const pick = <T,>(list: T[]): T => list[Math.floor(Math.random() * list.length)]
     '(window:resize)': 'onResize()',
     '(document:keydown.escape)': 'close()',
     '(document:visibilitychange)': 'onVisibility()',
+    // Built entirely in the browser (3D canvas, live positions), so it is not hydrated.
+    ngSkipHydration: 'true',
   },
 })
 export class MiniMe implements OnDestroy {
@@ -86,7 +88,8 @@ export class MiniMe implements OnDestroy {
   private readonly input = viewChild<ElementRef<HTMLInputElement>>('input');
 
   protected stage?: MiniStage;
-  private readonly reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  private readonly reduced =
+    typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   private readonly seen = new Set<string>();
   private observer?: IntersectionObserver;
   private themeWatch?: MutationObserver;
@@ -140,6 +143,9 @@ export class MiniMe implements OnDestroy {
   }
 
   ngOnDestroy(): void {
+    if (typeof window === 'undefined') {
+      return; // pre-rendering: nothing was started
+    }
     window.removeEventListener('pointermove', this.pointerMove);
     document.documentElement.removeEventListener('pointerleave', this.pointerLeave);
     this.observer?.disconnect();

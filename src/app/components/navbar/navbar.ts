@@ -1,4 +1,5 @@
-import { Component, HostListener, OnDestroy, OnInit, effect, signal } from '@angular/core';
+import { DOCUMENT } from '@angular/common';
+import { Component, HostListener, OnDestroy, afterNextRender, effect, inject, signal } from '@angular/core';
 
 interface NavItem {
   id: string;
@@ -13,7 +14,9 @@ type Theme = 'light' | 'dark';
   templateUrl: './navbar.html',
   styleUrl: './navbar.scss',
 })
-export class Navbar implements OnInit, OnDestroy {
+export class Navbar implements OnDestroy {
+  private readonly doc = inject(DOCUMENT);
+
   protected readonly navItems: NavItem[] = [
     { id: 'home', label: 'Home' },
     { id: 'skill', label: 'Skills' },
@@ -27,21 +30,20 @@ export class Navbar implements OnInit, OnDestroy {
   protected readonly isMenuOpen = signal(false);
   protected readonly isScrolled = signal(false);
   protected readonly progress = signal(0);
-  protected readonly currentTheme = signal<Theme>(
-    (document.documentElement.getAttribute('data-theme') as Theme) || 'light',
-  );
+  // Starts as the pre-rendered default; the saved theme is read once in the browser.
+  protected readonly currentTheme = signal<Theme>('light');
 
   private observer?: IntersectionObserver;
 
   constructor() {
     effect(() => {
-      document.body.style.overflow = this.isMenuOpen() ? 'hidden' : '';
+      this.doc.body.style.overflow = this.isMenuOpen() ? 'hidden' : '';
     });
-  }
 
-  ngOnInit(): void {
-    // Sections render after the navbar; observe them on the next frame.
-    requestAnimationFrame(() => this.observeSections());
+    afterNextRender(() => {
+      this.currentTheme.set((this.doc.documentElement.getAttribute('data-theme') as Theme) || 'light');
+      this.observeSections();
+    });
   }
 
   ngOnDestroy(): void {

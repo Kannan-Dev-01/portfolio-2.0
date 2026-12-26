@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit, signal } from '@angular/core';
+import { Component, OnDestroy, afterNextRender, signal } from '@angular/core';
 
 interface TerminalLine {
   kind: 'cmd' | 'ok' | 'done';
@@ -11,7 +11,7 @@ interface TerminalLine {
   templateUrl: './home.html',
   styleUrl: './home.scss',
 })
-export class Home implements OnInit, OnDestroy {
+export class Home implements OnDestroy {
   protected readonly years = (() => {
     // Started: 10 March 2025 (month is 0-indexed in JS Date)
     const start = new Date(2025, 2, 10).getTime();
@@ -62,7 +62,12 @@ export class Home implements OnInit, OnDestroy {
   private wordTimer?: ReturnType<typeof setInterval>;
   private termTimer?: ReturnType<typeof setTimeout>;
 
-  ngOnInit(): void {
+  constructor() {
+    // Browser only, after the pre-rendered page is in place, so the first render matches it.
+    afterNextRender(() => this.startAnimations());
+  }
+
+  private startAnimations(): void {
     const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     if (reduced) {
