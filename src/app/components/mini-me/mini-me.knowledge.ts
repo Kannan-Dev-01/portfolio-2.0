@@ -44,6 +44,10 @@ const act = {
   triyomSoftware: { kind: 'link', label: 'triyomsoftware.com', href: 'https://triyomsoftware.com', external: true } as ChatAction,
   triyomMedia: { kind: 'link', label: 'triyommedia.com', href: 'https://triyommedia.com', external: true } as ChatAction,
   sara: { kind: 'link', label: 'sarapreschool.com', href: 'https://sarapreschool.com', external: true } as ChatAction,
+  nenaiCode: { kind: 'link', label: 'Nenai code', href: 'https://github.com/Kannan-Dev-01/nenai', external: true } as ChatAction,
+  nenaiApk: { kind: 'link', label: 'Download Nenai APK', href: 'https://github.com/Kannan-Dev-01/nenai/releases/latest', external: true } as ChatAction,
+  kanakxCode: { kind: 'link', label: 'KanakX code', href: 'https://github.com/Kannan-Dev-01/kanakx', external: true } as ChatAction,
+  kanakxApk: { kind: 'link', label: 'Download KanakX APK', href: 'https://github.com/Kannan-Dev-01/kanakx/releases/latest', external: true } as ChatAction,
 };
 
 export const STARTER_QUESTIONS = [
@@ -385,7 +389,7 @@ const INTENTS: Intent[] = [
       text:
         'Nenai is my personal Android app (React, TypeScript, Capacitor, Java), built while recovering from eye surgery. Every medicine gets its own schedule and taper, and a native Java alarm keeps ringing until answered, even in Do Not Disturb, re-arming on every dose, edit and reboot. ' +
         'It is fully offline with zero network calls, dark by default, in a large low-vision font.',
-      actions: [act.projects],
+      actions: [act.nenaiCode, act.nenaiApk, act.projects],
       followUps: ['What is KanakX?', 'What have you built?'],
     }),
   },
@@ -396,7 +400,7 @@ const INTENTS: Intent[] = [
       text:
         'KanakX is my personal budget and expense app for phone and tablet (Angular, Signals, Capacitor, SVG charts). It has budgets on three scopes, friend splits and settlements, light and dark themes, ' +
         'exports to Excel, CSV, PDF and image, and AES-256 encrypted backups with preview and undo. Every figure is verified: a CSV round-trip keeps ₹98,685.34 exact across 116 records.',
-      actions: [act.projects],
+      actions: [act.kanakxCode, act.kanakxApk, act.projects],
       followUps: ['What is Nenai?', 'What have you built?'],
     }),
   },

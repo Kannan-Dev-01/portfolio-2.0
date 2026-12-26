@@ -29,6 +29,8 @@ interface CaseStudy {
   metric: { value: string; label: string };
   /** What I did myself, in one line (work projects only). */
   myPart?: string;
+  /** Public source code and the latest signed APK (personal projects). */
+  links?: { code: string; download: string };
   logo?: string;
   icon?: CaseIcon;
 }
@@ -99,6 +101,10 @@ export class Projects {
       badge: 'Personal · Android',
       accent: 'cyan',
       metric: { value: '0', label: 'Network calls' },
+      links: {
+        code: 'https://github.com/Kannan-Dev-01/nenai',
+        download: 'https://github.com/Kannan-Dev-01/nenai/releases/latest',
+      },
     },
     {
       title: 'KanakX',
@@ -115,6 +121,10 @@ export class Projects {
       badge: 'Personal · Android',
       accent: 'amber',
       metric: { value: '5', label: 'Export formats' },
+      links: {
+        code: 'https://github.com/Kannan-Dev-01/kanakx',
+        download: 'https://github.com/Kannan-Dev-01/kanakx/releases/latest',
+      },
     },
   ];
 

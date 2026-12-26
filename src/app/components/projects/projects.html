@@ -215,5 +215,19 @@
     <div class="chips">
       @for (t of s.tech; track t) { <span class="chip">{{ t }}</span> }
     </div>
+    @if (s.links) {
+      <div class="case-links">
+        <a class="case-link" [href]="s.links.code" target="_blank" rel="noopener noreferrer"
+           [attr.aria-label]="'View the ' + s.title + ' source code on GitHub (opens in a new tab)'">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 18 6-6-6-6" /><path d="m8 6-6 6 6 6" /></svg>
+          Code
+        </a>
+        <a class="case-link primary" [href]="s.links.download" target="_blank" rel="noopener noreferrer"
+           [attr.aria-label]="'Download the ' + s.title + ' Android APK from GitHub (opens in a new tab)'">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12" /><path d="m7 10 5 5 5-5" /><path d="M5 21h14" /></svg>
+          Download APK
+        </a>
+      </div>
+    }
   </article>
 </ng-template>
