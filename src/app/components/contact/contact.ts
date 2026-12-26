@@ -3,7 +3,7 @@ import { Component } from '@angular/core';
 import { RevealDirective } from '../../shared/reveal.directive';
 import { SpotlightDirective } from '../../shared/spotlight.directive';
 
-type SocialIcon = 'linkedin' | 'github' | 'naukri' | 'indeed';
+type SocialIcon = 'linkedin' | 'github';
 
 interface ContactItem {
   label: string;
@@ -47,9 +47,7 @@ export class Contact {
   ];
 
   protected readonly socials: Social[] = [
-    { name: 'LinkedIn', handle: 'in/gokulakannan03', url: 'https://linkedin.com/in/gokulakannan03', icon: 'linkedin' },
+    { name: 'LinkedIn', handle: 'in/gokulakannan03', url: 'https://www.linkedin.com/in/gokulakannan03', icon: 'linkedin' },
     { name: 'GitHub', handle: '@Kannan-Dev-01', url: 'https://github.com/Kannan-Dev-01', icon: 'github' },
-    { name: 'Naukri', handle: 'View profile', url: 'https://naukri.com', icon: 'naukri' },
-    { name: 'Indeed', handle: 'View profile', url: 'https://indeed.com', icon: 'indeed' },
   ];
 }
