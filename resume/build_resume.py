@@ -16,92 +16,61 @@ NAME_FILE = "Gokulakannan_A_Software_Engineer_Resume"
 
 RESUME = {
     "name": "GOKULAKANNAN A",
-    "headline": "Software Engineer | Full-Stack Developer | Angular | TypeScript | Native Apps",
+    "headline": "Software Engineer | Angular | TypeScript | Full-Stack Development | Native Apps",
     "contact": [
-        "Chennai, India",
-        "+91 9150152227",
-        "kannan231600@gmail.com",
-        "linkedin.com/in/gokulakannan03",
-        "github.com/Kannan-Dev-01",
+        ("Chennai, India", None),
+        ("+91 9150152227", "tel:+919150152227"),
+        ("kannan231600@gmail.com", "mailto:kannan231600@gmail.com"),
+        ("linkedin.com/in/gokulakannan03", "https://linkedin.com/in/gokulakannan03"),
+        ("github.com/Kannan-Dev-01", "https://github.com/Kannan-Dev-01"),
+        ("Portfolio: kannan-dev-01.github.io/portfolio-2.0", "https://kannan-dev-01.github.io/portfolio-2.0/"),
     ],
     "summary": (
-        "Software Engineer with 1.8+ years of experience building full-stack and native applications. "
-        "I deliver complete products on my own: database, REST APIs, Angular web apps, and native apps "
-        "for iOS, macOS, Android and Windows. I use Claude Code every day to build faster, and I own the "
-        "requirements, the plan and the code review. B.E. in Electronics and Communication Engineering."
+        "Software Engineer with 1.8+ years of experience building full-stack web and native applications "
+        "with Angular, TypeScript, Python and SQL. Delivered an eight-application clinic management suite "
+        "and a cross-platform app for iOS, macOS, Android and Windows. Uses AI-assisted development "
+        "(Claude Code) to deliver tested, reviewed code faster."
     ),
     "skills": [
-        ("Frontend", "Angular, TypeScript, JavaScript, RxJS, Signals, React, HTML5, SCSS, Responsive Design"),
-        ("Backend and Database", "REST APIs, Python, SQL, PostgreSQL, Schema Design, Migrations, Real-Time Sync"),
-        ("Native and Mobile", "Swift (iOS, macOS), Kotlin and Java (Android), C# (Windows), Capacitor"),
-        ("AI-Assisted Development", "Claude Code, AI Pair Programming, AI Code Review"),
-        ("Tools and Practices", "Git, GitHub, Code Review, Unit and Integration Testing, Agile/Scrum"),
+        ("Languages", "TypeScript, JavaScript, Python, SQL, Swift, Kotlin, Java, C#"),
+        ("Frontend", "Angular, React, RxJS, Angular Signals, HTML5, CSS3, SCSS, Responsive Design"),
+        ("Backend and Database", "REST APIs, PostgreSQL, Database Design, Migrations, Real-Time Sync"),
+        ("Mobile and Desktop", "iOS, macOS, Android, Windows, Capacitor"),
+        ("Tools and Practices", "Git, GitHub, Unit Testing, Code Review, Agile/Scrum, Claude Code"),
     ],
     "experience": [
         {
             "title": "Software Engineer",
-            "company": "Muoooum Software (formerly Triyom Software Private Limited), Chennai",
-            "dates": "March 2025 – Present",
+            "company": "Muoooum Software (formerly Triyom Software), Chennai",
+            "dates": "Mar 2025 – Present",
             "bullets": [
-                "Build products end to end: requirements, planning, database, APIs, UI, testing and release.",
-                "Develop eight connected Clinic Management apps, releasing database, server and UI together.",
-                "Build the VIYU app natively for macOS and iOS (Swift), Android (Kotlin) and Windows (C#).",
-                "Design schemas and migrations, build REST APIs, and sync data to all users in real time.",
-                "Build responsive screens for phone, tablet and desktop, in light and dark themes.",
-                "Built the Niral enterprise platform and a 20+ component Angular UI library in my first year.",
-                "Improved Angular performance with lazy loading, code splitting and change detection tuning.",
-                "Work with product owners and testers in an Agile team, from requirements to release.",
+                "Develop full-stack features end to end: database, REST APIs and Angular UI.",
+                "Built an eight-application clinic management suite on a shared data model.",
+                "Develop VIYU, a native app for iOS, macOS, Android and Windows.",
+                "Built a reusable Angular component library of 20+ components.",
+                "Improved page load performance with lazy loading and code splitting.",
+                "Collaborate with product owners and QA in Agile sprints.",
             ],
         }
     ],
     "projects": [
-        {
-            "name": "Clinic Management – 8 Connected Applications",
-            "tech": "Angular, TypeScript, Python, SQL, Real-Time Sync",
-            "bullets": [
-                "Eight apps for daily clinic operations on one data model, with approval flows and live updates.",
-            ],
-        },
-        {
-            "name": "VIYU – Native App on Four Platforms",
-            "tech": "Swift, Kotlin, C#, Real-Time Chat, Push Notifications",
-            "bullets": [
-                "One product on four platforms, with real-time chat and a built-in app store for business apps.",
-            ],
-        },
-        {
-            "name": "Niral – Enterprise Management Platform",
-            "tech": "Angular, TypeScript, REST APIs",
-            "bullets": [
-                "One platform for users, content and applications, with role-based routing and lazy-loaded modules.",
-            ],
-        },
-        {
-            "name": "Nenai and KanakX – Personal Android Apps",
-            "tech": "React, Angular, TypeScript, Capacitor, Java",
-            "bullets": [
-                "Nenai: offline medicine reminder with a native alarm that rings until answered, even in Do Not Disturb.",
-                "KanakX: offline budget and bill-splitting app with Excel, CSV and PDF export and AES-256 encrypted backups.",
-            ],
-        },
-        {
-            "name": "Live Websites – Triyom Software, Triyom Media, Sara Preschool",
-            "tech": "Angular, HTML5, SCSS",
-            "bullets": [
-                "Responsive public websites built with reusable components.",
-            ],
-        },
+        ("Clinic Management Suite", "Angular, Python, PostgreSQL", "Eight connected applications for daily clinic operations."),
+        ("VIYU Cross-Platform App", "Swift, Kotlin, C#", "Real-time chat app with a built-in app store, on four platforms."),
+        ("Niral Enterprise Platform", "Angular, TypeScript, REST APIs", "Central platform for managing users, content and applications."),
+        ("Nenai", "React, Capacitor, Java", "Offline Android medicine reminder app."),
+        ("KanakX", "Angular, Capacitor", "Offline Android budget and bill-splitting app."),
+        ("Company Websites", "Angular, SCSS", "Responsive websites for Triyom Software, Triyom Media and Sara Preschool."),
     ],
     "education": [
         {
-            "degree": "Bachelor of Engineering (B.E.) – Electronics and Communication Engineering",
+            "degree": "Bachelor of Engineering (B.E.), Electronics and Communication Engineering",
             "school": "University College of Engineering, Ramanathapuram (Anna University)",
             "dates": "2020 – 2024",
             "score": "CGPA: 7.77",
         }
     ],
     "additional": [
-        ("Languages", "Tamil, English"),
+        ("Languages", "English, Tamil"),
         ("Notice Period", "30 days"),
         ("Relocation", "Open to relocation"),
     ],
@@ -116,7 +85,8 @@ def build_html(r: dict) -> str:
     out = []
     out.append(f"<h1>{esc(r['name'])}</h1>")
     out.append(f"<p class='headline'>{esc(r['headline'])}</p>")
-    out.append(f"<p class='contact'>{' | '.join(esc(c) for c in r['contact'])}</p>")
+    out.append("<p class='contact'>" + " | ".join(
+        f"<a href='{h}'>{esc(t)}</a>" if h else esc(t) for t, h in r["contact"]) + "</p>")
 
     out.append("<h2>Professional Summary</h2>")
     out.append(f"<p>{esc(r['summary'])}</p>")
@@ -133,12 +103,10 @@ def build_html(r: dict) -> str:
         out.extend(f"<li>{esc(b)}</li>" for b in job["bullets"])
         out.append("</ul>")
 
-    out.append("<h2>Projects</h2>")
-    for p in r["projects"]:
-        out.append(f"<h3>{esc(p['name'])}</h3>")
-        out.append(f"<p class='tech'>Technologies: {esc(p['tech'])}</p><ul>")
-        out.extend(f"<li>{esc(b)}</li>" for b in p["bullets"])
-        out.append("</ul>")
+    out.append("<h2>Projects</h2><ul>")
+    for name, tech, line in r["projects"]:
+        out.append(f"<li><strong>{esc(name)}</strong> ({esc(tech)}): {esc(line)}</li>")
+    out.append("</ul>")
 
     out.append("<h2>Education</h2>")
     for e in r["education"]:
@@ -155,17 +123,18 @@ def build_html(r: dict) -> str:
 <meta charset="utf-8">
 <title>{esc(r['name'].title())} – Resume</title>
 <style>
-  @page {{ size: A4; margin: 10mm 14mm; }}
-  body {{ font-family: Calibri, Arial, Helvetica, sans-serif; font-size: 10pt; line-height: 1.3; color: #000; margin: 0; }}
+  @page {{ size: A4; margin: 14mm 16mm; }}
+  body {{ font-family: Calibri, Arial, Helvetica, sans-serif; font-size: 10.5pt; line-height: 1.4; color: #000; margin: 0; }}
   h1 {{ font-size: 20pt; margin: 0; text-align: center; letter-spacing: 0.5pt; }}
   .headline {{ text-align: center; font-size: 11pt; margin: 2pt 0; }}
   .contact {{ text-align: center; font-size: 10pt; margin: 0 0 6pt; }}
-  h2 {{ font-size: 11.5pt; text-transform: uppercase; border-bottom: 1px solid #000; margin: 8pt 0 3pt; padding-bottom: 1pt; }}
-  h3 {{ font-size: 10pt; margin: 4pt 0 1pt; }}
+  h2 {{ font-size: 11.5pt; text-transform: uppercase; border-bottom: 1px solid #000; margin: 11pt 0 4pt; padding-bottom: 1pt; }}
+  h3 {{ font-size: 10.5pt; margin: 4pt 0 1pt; }}
+  a {{ color: #000; text-decoration: none; }}
   p {{ margin: 0 0 3pt; }}
   .dates, .tech {{ margin: 0 0 2pt; }}
   ul {{ margin: 0 0 3pt; padding-left: 16pt; }}
-  li {{ margin: 0 0 1pt; }}
+  li {{ margin: 0 0 2pt; }}
   h2, h3 {{ break-after: avoid; }}
   li {{ break-inside: avoid; }}
 </style>
@@ -187,12 +156,12 @@ def build_docx(r: dict, path: pathlib.Path) -> None:
     doc = Document()
     sec = doc.sections[0]
     sec.page_height, sec.page_width = Mm(297), Mm(210)
-    sec.top_margin = sec.bottom_margin = Mm(10)
-    sec.left_margin = sec.right_margin = Mm(14)
+    sec.top_margin = sec.bottom_margin = Mm(14)
+    sec.left_margin = sec.right_margin = Mm(16)
 
     normal = doc.styles["Normal"]
     normal.font.name = "Calibri"
-    normal.font.size = Pt(10)
+    normal.font.size = Pt(10.5)
     normal.paragraph_format.space_after = Pt(2)
 
     def para(text="", bold=False, size=None, align=None, after=2):
@@ -227,7 +196,7 @@ def build_docx(r: dict, path: pathlib.Path) -> None:
 
     para(r["name"], bold=True, size=20, align=WD_ALIGN_PARAGRAPH.CENTER, after=1)
     para(r["headline"], size=11, align=WD_ALIGN_PARAGRAPH.CENTER, after=1)
-    para(" | ".join(r["contact"]), size=10, align=WD_ALIGN_PARAGRAPH.CENTER, after=4)
+    para(" | ".join(t for t, _ in r["contact"]), size=10, align=WD_ALIGN_PARAGRAPH.CENTER, after=4)
 
     heading("Professional Summary")
     para(r["summary"])
@@ -244,11 +213,8 @@ def build_docx(r: dict, path: pathlib.Path) -> None:
             bullet(b)
 
     heading("Projects")
-    for p in r["projects"]:
-        para(p["name"], bold=True, after=0)
-        para("Technologies: " + p["tech"], after=1)
-        for b in p["bullets"]:
-            bullet(b)
+    for name, tech, line in r["projects"]:
+        bullet(f"({tech}): {line}", name)
 
     heading("Education")
     for e in r["education"]:
